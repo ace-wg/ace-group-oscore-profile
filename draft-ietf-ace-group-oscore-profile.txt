@@ -2925,7 +2925,7 @@ Authors' Addresses
    Marco Tiloca
    RISE AB
    Isafjordsgatan 22
-   SE-164 40 Kista Kista
+   SE-164 40 Kista
    Sweden
    Email: marco.tiloca@ri.se
 
@@ -2933,7 +2933,7 @@ Authors' Addresses
    Rikard Höglund
    RISE AB
    Isafjordsgatan 22
-   SE-164 40 Kista Kista
+   SE-164 40 Kista
    Sweden
    Email: rikard.hoglund@ri.se
 
@@ -2941,6 +2941,6 @@ Authors' Addresses
    Francesca Palombini
    Ericsson AB
    Torshamnsgatan 23
-   SE-164 40 Kista Kista
+   SE-164 40 Kista
    Sweden
    Email: francesca.palombini@ericsson.com
