@@ -5,9 +5,9 @@
 ACE Working Group                                              M. Tiloca
 Internet-Draft                                                R. Höglund
 Intended status: Standards Track                                 RISE AB
-Expires: 30 December 2026                                   F. Palombini
+Expires: 29 June 2027                                       F. Palombini
                                                              Ericsson AB
-                                                            28 June 2026
+                                                        26 December 2026
 
 
  The Group Object Security for Constrained RESTful Environments (Group
@@ -28,11 +28,11 @@ Abstract
    achieve server authentication and proof of possession of the client's
    private key.  Also, it provides proof of the client's membership to
    the OSCORE group by binding the access token to information that
-   pertains to the Group OSCORE Security Context, thus allowing the
-   resource server(s) to verify the client's membership upon receiving
-   the access token.  Effectively, the profile enables fine-grained
-   access control paired with secure group communication, in accordance
-   with the Zero Trust principles.
+   pertains to the Group OSCORE Security Context used in the group, thus
+   allowing the resource server(s) to verify the client's membership
+   upon receiving the access token.  Effectively, the profile enables
+   fine-grained access control paired with secure group communication,
+   in accordance with the Zero Trust principles.
 
 Discussion Venues
 
@@ -61,7 +61,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 30 December 2026.
+   This Internet-Draft will expire on 29 June 2027.
 
 Copyright Notice
 
@@ -129,13 +129,14 @@ Table of Contents
    Appendix A.  Profile Requirements
    Appendix B.  CDDL Model
    Appendix C.  Document Updates
-     C.1.  Version -06 to -07
-     C.2.  Version -05 to -06
-     C.3.  Version -04 to -05
-     C.4.  Version -03 to -04
-     C.5.  Version -02 to -03
-     C.6.  Version -01 to -02
-     C.7.  Version -00 to -01
+     C.1.  Version -07 to -08
+     C.2.  Version -06 to -07
+     C.3.  Version -05 to -06
+     C.4.  Version -04 to -05
+     C.5.  Version -03 to -04
+     C.6.  Version -02 to -03
+     C.7.  Version -01 to -02
+     C.8.  Version -00 to -01
    Acknowledgments
    Authors' Addresses
 
@@ -172,7 +173,7 @@ Table of Contents
    As a first case, an application provides control of smart locks
    acting as servers in the group, where: a first type of client, e.g.,
    a user account of a child, is allowed to only query the status of the
-   smart locks; while a second type of client, e.g., a user account of a
+   smart locks; a second type of client, e.g., a user account of a
    parent, is allowed to both query and change the status of the smart
    locks.  Further similar applications concern the enforcement of
    different sets of permissions in groups with sensor/actuator devices,
@@ -191,15 +192,14 @@ Table of Contents
    the latter relinquishes control at its higher priority.  That is: i)
    only C2 clients should be able to adjust the minimum required level
    of priority on the servers, rightly locking out C1 clients if needed;
-   and ii) when a server is set to accept only high-priority commands,
-   only C2 clients should be able to perform such commands that are
-   otherwise allowed also to C1 clients.  Given the different maximum
-   authority of different clients, fine-grained access control would
-   effectively limit the execution of high- and emergency-priority
-   commands only to devices that are in fact authorized to perform such
-   actions.  Besides, it would prevent a misconfigured or compromised
-   device from initiating a high-priority command and lock out normal
-   control.
+   ii) when a server is set to accept only high-priority commands, only
+   C2 clients should be able to perform such commands that are otherwise
+   allowed also to C1 clients.  Given the different maximum authority of
+   different clients, fine-grained access control would effectively
+   limit the execution of high- and emergency-priority commands only to
+   devices that are in fact authorized to perform such actions.
+   Besides, it would prevent a misconfigured or compromised device from
+   initiating a high-priority command and lock out normal control.
 
    In the cases above, being a legitimate group member and storing the
    group keying material is not meant to imply any particular access
@@ -239,7 +239,7 @@ Table of Contents
    That is, a client has to first obtain authorization credentials in
    the form of an access token and then upload it to the intended
    resource server(s) in the group, before accessing the target
-   resources hosted at such resource server(s).
+   resources hosted at those resource server(s).
 
    The ACE framework delegates to separate profile documents how to
    secure communications between the client and the resource servers.
@@ -250,14 +250,13 @@ Table of Contents
 
    This document specifies the "coap_group_oscore" profile of the ACE
    framework, according to which a client uses the Constrained
-   Application Protocol (CoAP) [RFC7252][I-D.ietf-core-groupcomm-bis] to
-   communicate with one or multiple resource servers that are members of
-   an application group and share a common set of resources.  The
-   security protocol Group Object Security for Constrained RESTful
-   Environments (Group OSCORE) [I-D.ietf-core-oscore-groupcomm] is used
-   to protect messages exchanged between the client and the resource
-   servers.  This requires that both the client and the resource servers
-   have joined the same OSCORE group.
+   Application Protocol (CoAP) [RFC7252][RFC10020] to communicate with
+   one or multiple resource servers that are members of an application
+   group and share a common set of resources.  The security protocol
+   Group Object Security for Constrained RESTful Environments (Group
+   OSCORE) [RFC10021] is used to protect messages exchanged between the
+   client and the resource servers.  This requires that both the client
+   and the resource servers have joined the same OSCORE group.
 
    This profile describes how access control is enforced for a client
    that has joined an OSCORE group, to access resources hosted by other
@@ -278,24 +277,24 @@ Table of Contents
    group in question.  Note that proof of possession is not achieved
    through a dedicated protocol element.  Instead, it is achieved when
    the resource server receives from the client a message protected with
-   Group OSCORE and successfully verifies source authentication of such
+   Group OSCORE and successfully verifies source authentication of that
    message through the client's public key bound to the access token.
 
    Furthermore, this profile provides proof of the client's membership
    to the OSCORE group, by binding the access token to information that
-   pertains to the Group OSCORE Security Context, as well as to the
-   client's authentication credential used in the group and including
-   the client's public key.  This allows the resource server(s) in the
-   group to verify the client's group membership upon receiving the
-   access token.
+   pertains to the Group OSCORE Security Context used in the group, as
+   well as to the client's authentication credential used in the group
+   and including the client's public key.  This allows the resource
+   server(s) in the group to verify the client's group membership upon
+   receiving the access token.
 
    Object Security for Constrained RESTful Environments (OSCORE)
    [RFC8613] specifies how to use CBOR Object Signing and Encryption
    (COSE) [RFC9052][RFC9053] to secure CoAP messages.  Group OSCORE
-   builds on OSCORE to provide secure group communication and ensures
-   source authentication: by means of digital signatures embedded in the
-   protected message (when using the group mode); or by protecting a
-   message with pairwise keying material derived from the asymmetric
+   builds on OSCORE to provide secure group communication, and it
+   ensures source authentication by means of digital signatures embedded
+   in the protected message (when using the group mode) or by protecting
+   a message with pairwise keying material derived from the asymmetric
    keys of the two peers exchanging the message (when using the pairwise
    mode).
 
@@ -310,31 +309,31 @@ Table of Contents
    Readers are expected to be familiar with the terms and concepts
    related to Concise Binary Object Representation (CBOR) [RFC8949],
    COSE [RFC9052][RFC9053], CoAP [RFC7252], OSCORE [RFC8613], and Group
-   OSCORE [I-D.ietf-core-oscore-groupcomm].  These especially include:
+   OSCORE [RFC10021].  These especially include:
 
-   *  Group Manager, as the entity responsible for a set of groups where
+   *  Group Manager: the entity responsible for a set of groups where
       communications among members are secured with Group OSCORE.
 
-   *  Authentication credential, as the set of information associated
-      with an entity, including that entity's public key and parameters
-      associated with the public key.  Examples of authentication
-      credentials are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs)
-      [RFC8392], X.509 certificates [RFC5280], and C509 certificates
+   *  Authentication credential: information associated with an entity,
+      including that entity's public key and parameters associated with
+      the public key.  Examples of formats of authentication credentials
+      are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs) [RFC8392],
+      X.509 certificates [RFC5280], and C509 certificates
       [I-D.ietf-cose-cbor-encoded-cert].
 
       Members of an OSCORE group have an associated authentication
       credential in the format used within the group.  As per
-      Section 2.4 of [I-D.ietf-core-oscore-groupcomm], an authentication
-      credential provides the public key as well as a comprehensive set
-      of information related to the public key algorithm, including,
-      e.g., the elliptic curve used (when applicable).
+      Section 2.4 of [RFC10021], an authentication credential provides
+      the public key as well as a comprehensive set of information
+      related to the public key algorithm, including, e.g., the elliptic
+      curve used (when applicable).
 
    Readers are also expected to be familiar with the terms and concepts
-   described in the ACE framework for authentication and authorization
-   [RFC9200], as well as in the OSCORE profile of ACE [RFC9203].  The
-   terminology for entities in the considered architecture is defined in
-   OAuth 2.0 [RFC6749].  In particular, this includes client (C),
-   resource server (RS), and authorization server (AS).
+   described in the ACE framework [RFC9200] as well as in the OSCORE
+   profile of ACE [RFC9203].  The terminology for entities in the
+   considered architecture is defined in OAuth 2.0 [RFC6749].  In
+   particular, this includes client (C), resource server (RS), and
+   authorization server (AS).
 
    Note that the term "endpoint" is used here following its OAuth
    definition [RFC6749], aimed at denoting resources such as /token and
@@ -345,15 +344,15 @@ Table of Contents
    Additionally, this document makes use of the following terminology.
 
    *  Pairwise-only group: an OSCORE group that uses only the pairwise
-      mode of Group OSCORE (see Section 8 of
-      [I-D.ietf-core-oscore-groupcomm]).
+      mode of Group OSCORE (see Section 8 of [RFC10021]).
 
 1.2.  Notations
 
-   Examples throughout this document are expressed in CBOR diagnostic
-   notation as defined in Section 8 of [RFC8949] and Appendix G of
-   [RFC8610].  Diagnostic notation comments are often used to provide a
-   textual representation of the parameters' keys and values.
+   Examples throughout this document are expressed in CBOR extended
+   diagnostic notation as defined in Section 8 of [RFC8949] and
+   Appendix G of [RFC8610] ("diagnostic notation").  Diagnostic notation
+   comments are often used to provide a textual representation of the
+   parameters' keys and values.
 
    In the CBOR diagnostic notation used in this document, constructs of
    the form e'SOME_NAME' are replaced by the value assigned to SOME_NAME
@@ -370,19 +369,19 @@ Table of Contents
 2.  Protocol Overview
 
    This section provides an overview of this profile, i.e., of how to
-   use the ACE framework for authentication and authorization [RFC9200]
-   when communications between a client and one or more resource servers
-   are secured using Group OSCORE [I-D.ietf-core-oscore-groupcomm].
+   use the ACE framework [RFC9200] when communications between a client
+   and one or more resource servers are secured using Group OSCORE
+   [RFC10021].
 
    In this profile, access control is enforced for a client that has
    joined an OSCORE group, to access resources hosted by resource
-   servers that are also members in the same group.
+   servers that are members of the same group.
 
    After the client has joined the OSCORE group and as long as it is a
-   member of that group, the client can send to the authorization server
-   (AS) an access token request for issuing an access token that
-   indicates the client's authorization and access rights related to
-   such resources in the group.
+   member of that group, the client can send an access token request to
+   the AS for issuing an access token that indicates the client's
+   authorization and access rights related to such resources in the
+   group.
 
    If the request is granted, the AS replies to the client with a
    successful response.  Also, the AS can provide the access token to
@@ -495,8 +494,8 @@ Table of Contents
    identifier" provided by the AS in the response to the initial access
    token request, which allows the AS to retrieve the data that it
    previously shared with the client.  The token series identifier is
-   assigned by the AS and used to identify a series of access tokens,
-   called a "token series" (see Section 3.3).
+   assigned by the AS and is used to identify a series of access tokens,
+   namely a "token series" (see Section 3.3).
 
    After the new issued access token is successfully uploaded at the RS
    and thus the client's access rights are updated accordingly, the new
@@ -508,23 +507,23 @@ Table of Contents
 2.1.  Pre-Conditions
 
    Using Group OSCORE to protect message exchanges between the client
-   and the resource servers (RSs) requires that the client and the RSs
-   have joined the same OSCORE group.  This especially includes the
-   derivation of the Group OSCORE Security Context and the assignment of
-   unique Sender IDs to use in the group.  Nodes can join the OSCORE
-   group through the respective Group Manager, e.g., as specified in
-   Section 6 of [I-D.ietf-ace-key-groupcomm-oscore].
+   and the RSs requires that the client and the RSs have joined the same
+   OSCORE group.  This especially includes the derivation of the Group
+   OSCORE Security Context and the assignment of unique Sender IDs to
+   use in the group.  Nodes can join the OSCORE group through the
+   respective Group Manager, e.g., as specified in Section 6 of
+   [I-D.ietf-ace-key-groupcomm-oscore].
 
    The client needs to join the OSCORE group before requesting an access
    token that indicates the client's authorization and access rights in
-   the group.  After the client and RSs have joined the group, this
+   the group.  After the client and the RSs have joined the group, this
    profile enforces access control for the client to access resources on
    those RSs, by securely communicating with Group OSCORE.
 
    Depending on the limited information initially available, the client
    may have to first discover the exact OSCORE group used by the RSs for
-   the resources of interest, e.g., by using the approach defined in
-   [I-D.tiloca-core-oscore-discovery].
+   the resources of interest.  A possible approach to perform such a
+   discovery is defined in [I-D.tiloca-core-oscore-discovery].
 
 2.2.  Requesting an Access Token
 
@@ -543,8 +542,8 @@ Table of Contents
    as including all the RSs in the OSCORE group.
 
    When requesting the first access token of a token series, the client
-   MUST include in the access token request to the AS the Group
-   Identifier of the OSCORE group, together with its own Sender ID and
+   MUST include the Group Identifier of the OSCORE group in the access
+   token request to the AS, together with its own Sender ID and
    authentication credential used in that group.  The AS MUST include
    these pieces of information in the access token issued for the
    client.
@@ -571,12 +570,12 @@ Table of Contents
    [RFC8613] between the client and the AS, to reduce the number of
    libraries that the client has to support.  Other protocols fulfilling
    the security requirements defined in Sections 5 and 6 of [RFC9200]
-   MAY alternatively be used, such as TLS [RFC8446] or DTLS [RFC9147].
+   MAY alternatively be used, such as TLS [RFC9846] or DTLS [RFC9147].
 
 2.3.  Access Token Uploading
 
    After having obtained the access token from the AS, the client
-   uploads the access token to the RS, by sending a POST request to the
+   uploads the access token at the RS, by sending a POST request to the
    authz-info endpoint and using the mechanisms specified in
    Section 5.10 of [RFC9200].  When using this profile, the
    communication that C has with the authz-info endpoint is not
@@ -590,7 +589,7 @@ Table of Contents
    a 2.01 (Created) response.  Also, the RS associates the access token
    with the Recipient Context pertaining to the client, within the Group
    OSCORE Security Context used in the OSCORE group.  In practice, the
-   RS maintains a collection of Security Contexts with associated
+   RS maintains a collection of Recipient Contexts with associated
    authorization information, for all the clients that it is currently
    communicating with.  The authorization information is a policy that
    is used as input when processing requests from those clients to
@@ -600,10 +599,9 @@ Table of Contents
    pieces of information: i) the identifier of the token series which
    the access token belongs to; ii) the target audience for which the
    access token is issued; and iii) the authentication credential of the
-   client in the OSCORE group (see Section 2 of
-   [I-D.ietf-core-oscore-groupcomm]).  Such pieces of information are
-   specified by corresponding elements of the access token (see
-   Section 3.4).
+   client in the OSCORE group (see Section 2 of [RFC10021]).  Such
+   pieces of information are specified by corresponding elements of the
+   access token (see Section 3.4).
 
    The above has considered an access token intended for a single RS.
    However, as discussed in Section 2.2, an access token can be intended
@@ -615,25 +613,24 @@ Table of Contents
 2.4.  Secure Communication
 
    The client can send a CoAP request protected with Group OSCORE
-   [I-D.ietf-core-oscore-groupcomm] to the RS.  This can be a unicast
-   request targeting the RS [RFC7252], or a one-to-many group request
-   (e.g., over IP multicast) [I-D.ietf-core-groupcomm-bis] targeting the
-   OSCORE group where the RS is also a member.
+   [RFC10021] to the RS.  This can be a unicast request targeting the RS
+   [RFC7252], or a one-to-many group request (e.g., over IP multicast)
+   [RFC10020] targeting the OSCORE group where the RS is also a member.
 
    To this end, the client uses the Group OSCORE Security Context
-   already established upon joining the OSCORE group, unless it has a
-   more recent Security Context that has been established in the group
-   as a result of a group rekeying (see Section 12.2 of
-   [I-D.ietf-core-oscore-groupcomm]).
+   established upon joining the OSCORE group, unless it has a more
+   recent Group OSCORE Security Context that has been established in the
+   group as a result of a group rekeying (see Section 12.2 of
+   [RFC10021]).
 
-   When the client sends to the RS a request protected with the Group
-   OSCORE Security Context and the RS successfully verifies the request,
-   the RS authenticates the client as a legitimate member of the OSCORE
-   group.  After that, if the target resource requires authorization,
-   the RS performs access rights verification as per the access token
-   associated with the Recipient Context pertaining to the client, which
-   was used to verify the request and is included in the Group OSCORE
-   Security Context used in the group.
+   When the client sends a request protected with the Group OSCORE
+   Security Context to the RS and the RS successfully verifies the
+   request, the RS authenticates the client as a legitimate member of
+   the OSCORE group.  After that, if the target resource requires
+   authorization, the RS performs access rights verification as per the
+   access token associated with the Recipient Context pertaining to the
+   client, which was used to verify the request and is included in the
+   Group OSCORE Security Context used in the group.
 
    The RS may send a response back to the client, also protecting it
    with Group OSCORE.
@@ -644,9 +641,9 @@ Table of Contents
    to the token endpoint of the AS, as well as the related access token
    response.
 
-   The access token MUST be bound to the public key of the client as
-   proof-of-possession (PoP) key, which is included in the client's
-   authentication credential specified in the access token.
+   The access token MUST be bound to the public key of the client as PoP
+   key, which is included in the client's authentication credential
+   specified in the access token.
 
 3.1.  Preliminary Operations
 
@@ -739,11 +736,11 @@ Table of Contents
 
       Further formats may be available in the future and would be
       acceptable to use as long as they comply with the criteria
-      compiled in Section 2.4 of [I-D.ietf-core-oscore-groupcomm].  In
-      particular, an authentication credential has to explicitly include
-      the public key as well as a comprehensive set of information
-      related to the public key algorithm, including, e.g., the elliptic
-      curve used (when applicable).
+      compiled in Section 2.4 of [RFC10021].  In particular, an
+      authentication credential has to explicitly include the public key
+      as well as a comprehensive set of information related to the
+      public key algorithm, including, e.g., the elliptic curve used
+      (when applicable).
 
       Note that C might have previously uploaded AUTH_CRED_C to the
       Group Manager as provided within a chain or a bag (e.g., as the
@@ -770,8 +767,8 @@ Table of Contents
       edhoc-oscore-profile. ]
 
    Furthermore, the payload of the request can include exactly one of
-   the two following parameters, specifying a proof-of-possession (PoP)
-   evidence computed by the client.
+   the two following parameters, specifying a PoP evidence computed by
+   the client.
 
    *  'client_cred_verify', defined in Section 3.2.3 of this document,
       specifying the client's PoP evidence as a signature, which is
@@ -819,9 +816,9 @@ Table of Contents
 
       -  32 as length value in bytes.
 
-   *  If the client and the AS communicate over TLS 1.3 [RFC8446] or
+   *  If the client and the AS communicate over TLS 1.3 [RFC9846] or
       DTLS 1.3 [RFC9147], the PoP input is an exporter value computed as
-      defined in Section 7.5 of [RFC8446], using the following inputs:
+      defined in Section 7.5 of [RFC9846], using the following inputs:
 
       -  The exporter label "EXPORTER-ACE-PoP-Input-Client-AS"
          registered in Section 12.6 of this document.
@@ -1128,7 +1125,7 @@ Table of Contents
 
    If the access token is issued for a group-audience (see Section 6.9
    of [RFC9200]), the token series is associated with all the resource
-   servers in the group-audience.  In such case, what is defined above
+   servers in the group-audience.  In such a case, what is defined above
    applies, with the difference that the resource servers as identified
    by the targeted group-audience are collectively considered.
 
@@ -1175,8 +1172,8 @@ Table of Contents
 
    If the access token request specifies either the 'client_cred_verify'
    parameter or the 'client_cred_verify_mac' parameter, then the AS MUST
-   verify the proof-of-possession (PoP) evidence specified therein.  In
-   particular, the AS proceeds as follows.
+   verify the PoP evidence specified therein.  In particular, the AS
+   proceeds as follows.
 
    *  As PoP input, the AS uses the same value that the client used (see
       Section 3.2).
@@ -1286,9 +1283,9 @@ Table of Contents
 
    According to this document, the AS includes the 'access_token'
    parameter in the access token response, specifying the issued access
-   token.  The alternative Short Distribution Chain (SDC) workflow where
-   the access token is uploaded by the AS directly to the RS is
-   described in [I-D.ietf-ace-workflow-and-params].
+   token.  The alternative SDC workflow where the access token is
+   uploaded by the AS directly to the RS is described in
+   [I-D.ietf-ace-workflow-and-params].
 
    Figure 5 shows an example of access token response, where the access
    token has been truncated for readability.
@@ -1497,9 +1494,8 @@ Table of Contents
    The proof of possession required to bind the access token to the
    client is explicitly performed when the RS receives and verifies a
    request from the client protected with Group OSCORE, either with the
-   group mode (see Section 7 of [I-D.ietf-core-oscore-groupcomm]) or
-   with the pairwise mode (see Section 8 of
-   [I-D.ietf-core-oscore-groupcomm]).
+   group mode (see Section 7 of [RFC10021]) or with the pairwise mode
+   (see Section 8 of [RFC10021]).
 
    In particular, the RS uses the client's public key bound to the
    access token, either when verifying the signature of the request (if
@@ -1610,9 +1606,8 @@ Table of Contents
 
       Note that, due to the RS joining the group, the Group Manager
       performs a group rekeying if required by the application (see
-      Section 12.2 of [I-D.ietf-core-oscore-groupcomm]).  This results
-      in changing the Gid used in the group, which is handled as defined
-      later below.
+      Section 12.2 of [RFC10021]).  This results in changing the Gid
+      used in the group, which is handled as defined later below.
 
       Irrespective of what is indicated by the access token, the process
       by which the RS joins OSCORE groups has to be aligned and
@@ -1758,7 +1753,7 @@ Table of Contents
    After having received the 2.01 (Created) response from the RS,
    following the POST request to the authz-info endpoint, the client
    communicates with the RS, e.g., by sending to the RS a request
-   protected with Group OSCORE [I-D.ietf-core-oscore-groupcomm].
+   protected with Group OSCORE [RFC10021].
 
    When communicating with the RS to access the resources as specified
    by the authorization information in the access token, the client MUST
@@ -1771,8 +1766,7 @@ Table of Contents
 
    After successful validation of the access token as defined in
    Section 4.2 and after having sent the 2.01 (Created) response, the RS
-   communicates with the client using Group OSCORE
-   [I-D.ietf-core-oscore-groupcomm].
+   communicates with the client using Group OSCORE [RFC10021].
 
    For every incoming request, if Group OSCORE verification succeeds,
    the verification of access rights is performed as described in
@@ -1820,10 +1814,9 @@ Table of Contents
 
    The RS MUST follow the procedures defined in Section 5.10.2 of
    [RFC9200].  If an RS receives a request protected with Group OSCORE
-   from a client, the RS processes the request according to
-   [I-D.ietf-core-oscore-groupcomm], using the Recipient Context
-   pertaining to the client that is included within the Group OSCORE
-   Security Context used in the group.
+   from a client, the RS processes the request according to [RFC10021],
+   using the Recipient Context pertaining to the client that is included
+   within the Group OSCORE Security Context used in the group.
 
    If the Group OSCORE verification succeeds and the target resource
    requires authorization, the RS retrieves the authorization
@@ -1848,9 +1841,9 @@ Table of Contents
 4.6.  Storing Multiple Access Tokens per PoP Key
 
    According to Section 5.10.1 of [RFC9200], an RS is recommended to
-   store only one access token per proof-of-possession (PoP) key and to
-   supersede such an access token when receiving and successfully
-   validating a new one bound to the same PoP key.
+   store only one access token per PoP key and to supersede such an
+   access token when receiving and successfully validating a new one
+   bound to the same PoP key.
 
    However, when using the profile specified in this document, an RS
    might practically have to deviate from that recommendation and store
@@ -1904,7 +1897,7 @@ Table of Contents
 
    *  The RS uses both the profile specified in this document and a
       different transport profile of ACE that also relies on asymmetric
-      PoP keys, e.g., the EDHOC and OSCORE profile defined in
+      PoP keys, e.g., the LAKE and OSCORE profile defined in
       [I-D.ietf-ace-edhoc-oscore-profile].
 
       In such a case, a client C with public authentication credential
@@ -1914,9 +1907,8 @@ Table of Contents
       -  T1 targets RS and is meant to be used according to the Group
          OSCORE profile defined in this document; and
 
-      -  T2 targets RS and is meant to be used according to the EDHOC
-         and OSCORE profile defined in
-         [I-D.ietf-ace-edhoc-oscore-profile].
+      -  T2 targets RS and is meant to be used according to the LAKE and
+         OSCORE profile defined in [I-D.ietf-ace-edhoc-oscore-profile].
 
       Both T1 and T2 are going to be bound to the same PoP key specified
       by AUTH_CRED_C.
@@ -1997,10 +1989,9 @@ Table of Contents
           group, as the inner confirmation value of the 'req_cnf'
           parameter.
 
-       *  Optionally, the proof-of-possession (PoP) evidence
-          corresponding to the public key of the new authentication
-          credential, as the value of the 'client_cred_verify' or
-          'client_cred_verify_mac' parameter.
+       *  Optionally, the PoP evidence corresponding to the public key
+          of the new authentication credential, as the value of the
+          'client_cred_verify' or 'client_cred_verify_mac' parameter.
 
           The possible omission of the PoP evidence is based on the same
           criteria that are defined in Section 3.2.
@@ -2019,10 +2010,10 @@ Table of Contents
    communicate via the token or introspect endpoint.  When using this
    profile, the use of CoAP [RFC7252] and OSCORE [RFC8613] for this
    communication is RECOMMENDED, in order to reduce the number of
-   libraries that C and RS have to support.  Other protocols fulfilling
-   the security requirements defined in Sections 5 and 6 of [RFC9200]
-   (such as HTTP and DTLS [RFC9147] or TLS [RFC8446]) MAY be used
-   instead.
+   libraries that the client and the RS have to support.  Other
+   protocols fulfilling the security requirements defined in Sections 5
+   and 6 of [RFC9200] (such as HTTP and DTLS [RFC9147] or TLS [RFC9846])
+   MAY be used instead.
 
    If OSCORE is used, the requesting entity and the AS are expected to
    have a pre-established Security Context in place.  How this Security
@@ -2051,13 +2042,13 @@ Table of Contents
 
    Note that a Group OSCORE Security Context CTX_OLD can be renewed by
    the Group Manager through a group rekeying process (see Section 12.2
-   of [I-D.ietf-core-oscore-groupcomm]), establishing a Group OSCORE
-   Security Context CTX_NEW that supersedes CTX_OLD.  In such case:
+   of [RFC10021]), establishing a Group OSCORE Security Context CTX_NEW
+   that supersedes CTX_OLD.  In such a case:
 
    *  The RS considers the associations that stored access tokens have
       with Recipient Contexts within CTX_OLD, and it updates those
       associations to be with the corresponding, renewed Recipient
-      Contexts in CTX_NEW.
+      Contexts within CTX_NEW.
 
    *  The client considers the associations that stored access tokens
       have with CTX_OLD, and it updates those associations to be with
@@ -2072,7 +2063,7 @@ Table of Contents
    Group OSCORE.
 
    After having obtained an access token T1 for this profile and
-   uploaded it to the RS (RSs) pertaining to the targeted audience, the
+   uploaded it at the RS (RSs) pertaining to the targeted audience, the
    client might want to establish a separate, pairwise OSCORE
    association with that RS (with one RS among those RSs).  In order to
    do that, the client can ask the AS for a different access token T2
@@ -2087,7 +2078,7 @@ Table of Contents
    To this end, the client could indicate its wish for an access token
    aligned with the Group OSCORE profile or with the OSCORE profile, by
    specifying one of two different audiences in the 'audience' parameter
-   of the access token request to the AS.  Assuming a proper
+   of the access token request sent to the AS.  Assuming a proper
    configuration of the access policies at the AS, this is still
    conducive to a consistent evaluation of what is specified in the
    'scope' parameter of the access token request against the access
@@ -2130,14 +2121,14 @@ Table of Contents
       used).
 
    The same approaches discussed above can be used in the case that the
-   profile used for the access token T2 is instead the EDHOC and OSCORE
+   profile used for the access token T2 is instead the LAKE and OSCORE
    profile defined in [I-D.ietf-ace-edhoc-oscore-profile].  In such a
    case, the same PoP key might be bound to both T1 and T2, i.e., if the
    client's public key is included both in the authentication credential
    that the client uses in the OSCORE group and in the authentication
    credential that the client uses as CRED_I (CRED_R) when running the
-   EDHOC protocol in the forward (reverse) message flow (see
-   Appendix A.2 of [RFC9528]).
+   Lightweight Authenticated Key Exchange (LAKE) protocol in the forward
+   (reverse) message flow (see Appendix A.2 of [RFC9528]).
 
    Section 4.6 provides considerations and recommendations on storing
    multiple access tokens per PoP key when using the Group OSCORE
@@ -2179,18 +2170,17 @@ Table of Contents
 
 10.  Security Considerations
 
-   This document specifies a profile for the Authentication and
-   Authorization for Constrained Environments (ACE) framework [RFC9200].
-   Thus, the general security considerations from the ACE framework also
-   apply to this profile.
+   This document specifies a profile for the ACE framework [RFC9200].
+   Thus, the security considerations from the ACE framework also apply
+   to this profile.
 
-   The proof-of-possession (PoP) key bound to an access token is always
-   an asymmetric key, i.e., the public key included in the
-   authentication credential that the client uses in the OSCORE group.
-   This means that the same shared secret is never used as a PoP key
-   with possible multiple RSs.  Therefore, it is possible and safe for
-   the AS to issue an access token for an audience that includes
-   multiple RSs (i.e., a group-audience, see Section 6.9 of [RFC9200]).
+   The PoP key bound to an access token is always an asymmetric key,
+   i.e., the public key included in the authentication credential that
+   the client uses in the OSCORE group.  This means that the same shared
+   secret is never used as a PoP key with possible multiple RSs.
+   Therefore, it is possible and safe for the AS to issue an access
+   token for an audience that includes multiple RSs (i.e., a group-
+   audience, see Section 6.9 of [RFC9200]).
 
    In such a case, as per Section 6.1 of [RFC9200], the AS has to ensure
    the integrity protection of the access token by protecting it through
@@ -2201,9 +2191,9 @@ Table of Contents
    OSCORE group as a whole, if the access token is intended for all the
    RSs in that group.
 
-   Furthermore, this document inherits the general security
-   considerations about Group OSCORE [I-D.ietf-core-oscore-groupcomm],
-   as to the specific use of Group OSCORE according to this profile.
+   Furthermore, this document inherits the security considerations from
+   Group OSCORE [RFC10021], as to the specific use of Group OSCORE
+   according to this profile.
 
    Group OSCORE is designed to secure point-to-point as well as point-
    to-multipoint communications, providing a secure binding between a
@@ -2211,8 +2201,8 @@ Table of Contents
    Group OSCORE fulfills the same security requirements of OSCORE.
 
    Group OSCORE ensures source authentication of messages both in group
-   mode (see Section 7 of [I-D.ietf-core-oscore-groupcomm]) and in
-   pairwise mode (see Section 8 of [I-D.ietf-core-oscore-groupcomm]).
+   mode (see Section 7 of [RFC10021]) and in pairwise mode (see
+   Section 8 of [RFC10021]).
 
    When protecting an outgoing message in group mode, the sender uses
    its private key to compute a digital signature that is embedded in
@@ -2227,13 +2217,12 @@ Table of Contents
 
 11.  Privacy Considerations
 
-   This document specifies a profile for the Authentication and
-   Authorization for Constrained Environments (ACE) framework [RFC9200].
-   Thus the general privacy considerations from the ACE framework also
-   apply to this profile.
+   This document specifies a profile for the ACE framework [RFC9200].
+   Thus the privacy considerations from the ACE framework also apply to
+   this profile.
 
    As this profile uses Group OSCORE, the privacy considerations from
-   [I-D.ietf-core-oscore-groupcomm] apply to this document as well.
+   [RFC10021] apply to this document as well.
 
    An unprotected response to an unauthorized request may disclose
    information about the RS and/or its existing relationship with the
@@ -2263,8 +2252,8 @@ Table of Contents
 12.1.  ACE Profiles Registry
 
    IANA is asked to add the following entry to the "ACE Profiles"
-   registry [IANA.ACE.Profiles] within the "Authentication and
-   Authorization for Constrained Environments (ACE)" registry group.
+   registry [ACE.Profiles] within the "Authentication and Authorization
+   for Constrained Environments (ACE)" registry group.
 
    *  Name: coap_group_oscore
 
@@ -2282,8 +2271,8 @@ Table of Contents
 12.2.  OAuth Parameters Registry
 
    IANA is asked to add the following entries to the "OAuth Parameters"
-   registry [IANA.OAuth.Parameters] within the "OAuth Parameters"
-   registry group.
+   registry [OAuth.Parameters] within the "OAuth Parameters" registry
+   group.
 
    *  Name: context_id
 
@@ -2326,10 +2315,9 @@ Table of Contents
 12.3.  OAuth Parameters CBOR Mappings Registry
 
    IANA is asked to add the following entries to the "OAuth Parameters
-   CBOR Mappings" registry [IANA.OAuth.Parameters.CBOR.Mappings] within
-   the "Authentication and Authorization for Constrained Environments
-   (ACE)" registry group, following the procedure specified in
-   [RFC9200].
+   CBOR Mappings" registry [OAuth.Parameters.CBOR.Mappings] within the
+   "Authentication and Authorization for Constrained Environments (ACE)"
+   registry group, following the procedure specified in [RFC9200].
 
    *  Name: context_id
 
@@ -2380,8 +2368,8 @@ Table of Contents
 12.4.  JSON Web Token Claims Registry
 
    IANA is asked to add the following entries to the "JSON Web Token
-   Claims" registry [IANA.JSON.Web.Token.Claims] within the "JSON Web
-   Token (JWT)" registry group, following the procedure specified in
+   Claims" registry [JSON.Web.Token.Claims] within the "JSON Web Token
+   (JWT)" registry group, following the procedure specified in
    [RFC7519].
 
    *  Claim Name: context_id
@@ -2405,8 +2393,8 @@ Table of Contents
 12.5.  CBOR Web Token (CWT) Claims Registry
 
    IANA is asked to add the following entries to the "CBOR Web Token
-   (CWT) Claims" registry [IANA.CWT.Claims] within the "CBOR Web Token
-   (CWT) Claims" registry group, following the procedure specified in
+   (CWT) Claims" registry [CWT.Claims] within the "CBOR Web Token (CWT)
+   Claims" registry group, following the procedure specified in
    [RFC8392].
 
    *  Claim Name: context_id
@@ -2442,8 +2430,8 @@ Table of Contents
 12.6.  TLS Exporter Label Registry
 
    IANA is asked to register the following entry in the "TLS Exporter
-   Labels" registry [IANA.TLS.Exporter.Labels] within the "Transport
-   Layer Security (TLS) Parameters" registry group, which is defined in
+   Labels" registry [TLS.Exporter.Labels] within the "Transport Layer
+   Security (TLS) Parameters" registry group, which is defined in
    Section 6 of [RFC5705] and updated in Section 12 of [RFC8447].
 
    *  Value: EXPORTER-ACE-PoP-Input-Client-AS
@@ -2457,6 +2445,16 @@ Table of Contents
 13.  References
 
 13.1.  Normative References
+
+   [ACE.Profiles]
+              IANA, "ACE Profiles",
+              <https://www.iana.org/assignments/ace/ace.xhtml#ace-
+              profiles>.
+
+   [CWT.Claims]
+              IANA, "CBOR Web Token (CWT) Claims",
+              <https://www.iana.org/assignments/cwt/cwt.xhtml#claims-
+              registry>.
 
    [I-D.ietf-ace-key-groupcomm-oscore]
               Tiloca, M. and F. Palombini, "Key Management for Group
@@ -2472,54 +2470,13 @@ Table of Contents
               (SDC) Workflow and New OAuth Parameters for the
               Authentication and Authorization for Constrained
               Environments (ACE) Framework", Work in Progress, Internet-
-              Draft, draft-ietf-ace-workflow-and-params-07, 2 March
+              Draft, draft-ietf-ace-workflow-and-params-09, 2 November
               2026, <https://datatracker.ietf.org/doc/html/draft-ietf-
-              ace-workflow-and-params-07>.
+              ace-workflow-and-params-09>.
 
-   [I-D.ietf-core-groupcomm-bis]
-              Dijk, E. and M. Tiloca, "Group Communication for the
-              Constrained Application Protocol (CoAP)", Work in
-              Progress, Internet-Draft, draft-ietf-core-groupcomm-bis-
-              18, 10 February 2026,
-              <https://datatracker.ietf.org/doc/html/draft-ietf-core-
-              groupcomm-bis-18>.
-
-   [I-D.ietf-core-oscore-groupcomm]
-              Tiloca, M., Selander, G., Palombini, F., Mattsson, J. P.,
-              and R. Höglund, "Group Object Security for Constrained
-              RESTful Environments (Group OSCORE)", Work in Progress,
-              Internet-Draft, draft-ietf-core-oscore-groupcomm-28, 23
-              December 2025, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-core-oscore-groupcomm-28>.
-
-   [IANA.ACE.Profiles]
-              IANA, "ACE Profiles",
-              <https://www.iana.org/assignments/ace/ace.xhtml#ace-
-              profiles>.
-
-   [IANA.CWT.Claims]
-              IANA, "CBOR Web Token (CWT) Claims",
-              <https://www.iana.org/assignments/cwt/cwt.xhtml#claims-
-              registry>.
-
-   [IANA.JSON.Web.Token.Claims]
+   [JSON.Web.Token.Claims]
               IANA, "JSON Web Token Claims",
               <https://www.iana.org/assignments/jwt/jwt.xhtml#claims>.
-
-   [IANA.OAuth.Parameters]
-              IANA, "OAuth Parameters",
-              <https://www.iana.org/assignments/oauth-parameters/oauth-
-              parameters.xhtml#parameters>.
-
-   [IANA.OAuth.Parameters.CBOR.Mappings]
-              IANA, "OAuth Parameters CBOR Mappings",
-              <https://www.iana.org/assignments/ace/ace.xhtml#oauth-
-              parameters-cbor-mappings>.
-
-   [IANA.TLS.Exporter.Labels]
-              IANA, "TLS Exporter Labels",
-              <https://www.iana.org/assignments/tls-parameters/tls-
-              parameters.xhtml#exporter-labels>.
 
    [NIST-800-56A]
               Barker, E., Chen, L., Roginsky, A., Vassilev, A., and R.
@@ -2528,6 +2485,16 @@ Table of Contents
               Special Publication 800-56A, Revision 3", April 2018,
               <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/
               NIST.SP.800-56Ar3.pdf>.
+
+   [OAuth.Parameters]
+              IANA, "OAuth Parameters",
+              <https://www.iana.org/assignments/oauth-parameters/oauth-
+              parameters.xhtml#parameters>.
+
+   [OAuth.Parameters.CBOR.Mappings]
+              IANA, "OAuth Parameters CBOR Mappings",
+              <https://www.iana.org/assignments/ace/ace.xhtml#oauth-
+              parameters-cbor-mappings>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -2629,33 +2596,54 @@ Table of Contents
               DOI 10.17487/RFC9203, August 2022,
               <https://www.rfc-editor.org/rfc/rfc9203>.
 
+   [RFC9846]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
+              Version 1.3", RFC 9846, DOI 10.17487/RFC9846, July 2026,
+              <https://www.rfc-editor.org/rfc/rfc9846>.
+
+   [RFC10020] Dijk, E. and M. Tiloca, "Group Communication for the
+              Constrained Application Protocol (CoAP)", RFC 10020,
+              DOI 10.17487/RFC10020, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10020>.
+
+   [RFC10021] Tiloca, M., Selander, G., Palombini, F., Preuß Mattsson,
+              J., and R. Höglund, "Group Object Security for Constrained
+              RESTful Environments (Group OSCORE)", RFC 10021,
+              DOI 10.17487/RFC10021, November 2026,
+              <https://www.rfc-editor.org/rfc/rfc10021>.
+
+   [TLS.Exporter.Labels]
+              IANA, "TLS Exporter Labels",
+              <https://www.iana.org/assignments/tls-parameters/tls-
+              parameters.xhtml#exporter-labels>.
+
 13.2.  Informative References
 
    [I-D.ietf-ace-edhoc-oscore-profile]
               Selander, G., Mattsson, J. P., Tiloca, M., and R. Höglund,
-              "Ephemeral Diffie-Hellman Over COSE (EDHOC) and Object
-              Security for Constrained Environments (OSCORE) Profile for
-              Authentication and Authorization for Constrained
-              Environments (ACE)", Work in Progress, Internet-Draft,
-              draft-ietf-ace-edhoc-oscore-profile-10, 1 March 2026,
+              "Lightweight Authenticated Key Exchange (LAKE) and Object
+              Security for Constrained RESTful Environments (OSCORE)
+              Profile of the Authentication and Authorization for
+              Constrained Environments (ACE) Framework", Work in
+              Progress, Internet-Draft, draft-ietf-ace-edhoc-oscore-
+              profile-12, 22 October 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-ace-
-              edhoc-oscore-profile-10>.
+              edhoc-oscore-profile-12>.
 
    [I-D.ietf-cose-cbor-encoded-cert]
               Mattsson, J. P., Selander, G., Raza, S., Höglund, J.,
               Furuhed, M., and L. Liao, "CBOR Encoded X.509 Certificates
               (C509 Certificates)", Work in Progress, Internet-Draft,
-              draft-ietf-cose-cbor-encoded-cert-19, 11 May 2026,
+              draft-ietf-cose-cbor-encoded-cert-21, 24 September 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-cose-
-              cbor-encoded-cert-19>.
+              cbor-encoded-cert-21>.
 
    [I-D.tiloca-core-oscore-discovery]
               Tiloca, M., Amsüss, C., and P. Van der Stok, "Discovery of
               OSCORE Groups with the CoRE Resource Directory", Work in
               Progress, Internet-Draft, draft-tiloca-core-oscore-
-              discovery-19, 2 March 2026,
+              discovery-20, 2 September 2026,
               <https://datatracker.ietf.org/doc/html/draft-tiloca-core-
-              oscore-discovery-19>.
+              oscore-discovery-20>.
 
    [NIST-800-207]
               Rose, S., Borchert, O., Mitchell, S., and S. Connelly,
@@ -2669,10 +2657,6 @@ Table of Contents
               Infrastructure Certificate and Certificate Revocation List
               (CRL) Profile", RFC 5280, DOI 10.17487/RFC5280, May 2008,
               <https://www.rfc-editor.org/rfc/rfc5280>.
-
-   [RFC8446]  Rescorla, E., "The Transport Layer Security (TLS) Protocol
-              Version 1.3", RFC 8446, DOI 10.17487/RFC8446, August 2018,
-              <https://www.rfc-editor.org/rfc/rfc8446>.
 
    [RFC9147]  Rescorla, E., Tschofenig, H., and N. Modadugu, "The
               Datagram Transport Layer Security (DTLS) Protocol Version
@@ -2780,7 +2764,13 @@ Appendix C.  Document Updates
 
    This section is to be removed before publishing as an RFC.
 
-C.1.  Version -06 to -07
+C.1.  Version -07 to -08
+
+   *  Updated references.
+
+   *  Editorial fixes and improvements.
+
+C.2.  Version -06 to -07
 
    *  It is RECOMMENDED to use the OSCORE Group Manager defined in
       draft-ietf-ace-key-groupcomm-oscore.
@@ -2811,7 +2801,7 @@ C.1.  Version -06 to -07
 
    *  Editorial improvements.
 
-C.2.  Version -05 to -06
+C.3.  Version -05 to -06
 
    *  Replaced "GID" with "Gid".
 
@@ -2821,7 +2811,7 @@ C.2.  Version -05 to -06
 
    *  Minor clarifications and editorial improvements.
 
-C.3.  Version -04 to -05
+C.4.  Version -04 to -05
 
    *  Consistent mentioning of the optional presence of the PoP evidence
       in the access token request.
@@ -2831,7 +2821,7 @@ C.3.  Version -04 to -05
 
    *  Clarifications and editorial improvements.
 
-C.4.  Version -03 to -04
+C.5.  Version -03 to -04
 
    *  Required that 'cnf' in the access token includes exactly what C
       uploaded to the Group Manager.
@@ -2850,7 +2840,7 @@ C.4.  Version -03 to -04
 
    *  Editorial fixes and improvements.
 
-C.5.  Version -02 to -03
+C.6.  Version -02 to -03
 
    *  Lowercase "client", "resource server", "authorization server", and
       "access token".
@@ -2879,7 +2869,7 @@ C.5.  Version -02 to -03
 
    *  Editorial fixes and improvements.
 
-C.6.  Version -01 to -02
+C.7.  Version -01 to -02
 
    *  CBOR diagnostic notation uses placeholders from a CDDL model.
 
@@ -2897,7 +2887,7 @@ C.6.  Version -01 to -02
 
    *  Editorial fixes and improvements.
 
-C.7.  Version -00 to -01
+C.8.  Version -00 to -01
 
    *  Deleting an access token does not delete the Group OSCORE Security
       Context.

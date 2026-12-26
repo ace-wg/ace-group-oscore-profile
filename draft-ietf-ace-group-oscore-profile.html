@@ -9,25 +9,25 @@
 <meta content="Rikard Höglund" name="author">
 <meta content="Francesca Palombini" name="author">
 <meta content="
-       This document specifies a profile for the Authentication and Authorization for Constrained Environments (ACE) framework. The profile uses Group Object Security for Constrained RESTful Environments (Group OSCORE) to provide communication security between a client and one or multiple resource servers that are members of an OSCORE group. The profile securely binds an OAuth 2.0 access token to the public key of the client associated with the private key used by that client in the OSCORE group. The profile uses Group OSCORE to achieve server authentication and proof of possession of the client's private key. Also, it provides proof of the client's membership to the OSCORE group by binding the access token to information that pertains to the Group OSCORE Security Context, thus allowing the resource server(s) to verify the client's membership upon receiving the access token. Effectively, the profile enables fine-grained access control paired with secure group communication, in accordance with the Zero Trust principles. 
+       This document specifies a profile for the Authentication and Authorization for Constrained Environments (ACE) framework. The profile uses Group Object Security for Constrained RESTful Environments (Group OSCORE) to provide communication security between a client and one or multiple resource servers that are members of an OSCORE group. The profile securely binds an OAuth 2.0 access token to the public key of the client associated with the private key used by that client in the OSCORE group. The profile uses Group OSCORE to achieve server authentication and proof of possession of the client's private key. Also, it provides proof of the client's membership to the OSCORE group by binding the access token to information that pertains to the Group OSCORE Security Context used in the group, thus allowing the resource server(s) to verify the client's membership upon receiving the access token. Effectively, the profile enables fine-grained access control paired with secure group communication, in accordance with the Zero Trust principles. 
     " name="description">
-<meta content="xml2rfc 3.34.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="draft-ietf-ace-group-oscore-profile-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.0
-    Python 3.14.5
-    ConfigArgParse 1.7.5
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.10.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.1
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-ace-group-oscore-profile.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -63,7 +63,6 @@
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -112,7 +111,6 @@
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -177,7 +175,6 @@
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1031,7 +1028,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1046,11 +1043,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Group OSCORE Profile of ACE</td>
-<td class="right">June 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Tiloca, et al.</td>
-<td class="center">Expires 30 December 2026</td>
+<td class="center">Expires 29 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1063,12 +1060,12 @@ svg {
 <dd class="internet-draft">draft-ietf-ace-group-oscore-profile-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-06-28" class="published">28 June 2026</time>
+<time datetime="2026-12-26" class="published">26 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-12-30">30 December 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-29">29 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1089,7 +1086,7 @@ svg {
 <h1 id="title">The Group Object Security for Constrained RESTful Environments (Group OSCORE) Profile of the Authentication and Authorization for Constrained Environments (ACE) Framework</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document specifies a profile for the Authentication and Authorization for Constrained Environments (ACE) framework. The profile uses Group Object Security for Constrained RESTful Environments (Group OSCORE) to provide communication security between a client and one or multiple resource servers that are members of an OSCORE group. The profile securely binds an OAuth 2.0 access token to the public key of the client associated with the private key used by that client in the OSCORE group. The profile uses Group OSCORE to achieve server authentication and proof of possession of the client's private key. Also, it provides proof of the client's membership to the OSCORE group by binding the access token to information that pertains to the Group OSCORE Security Context, thus allowing the resource server(s) to verify the client's membership upon receiving the access token. Effectively, the profile enables fine-grained access control paired with secure group communication, in accordance with the Zero Trust principles.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document specifies a profile for the Authentication and Authorization for Constrained Environments (ACE) framework. The profile uses Group Object Security for Constrained RESTful Environments (Group OSCORE) to provide communication security between a client and one or multiple resource servers that are members of an OSCORE group. The profile securely binds an OAuth 2.0 access token to the public key of the client associated with the private key used by that client in the OSCORE group. The profile uses Group OSCORE to achieve server authentication and proof of possession of the client's private key. Also, it provides proof of the client's membership to the OSCORE group by binding the access token to information that pertains to the Group OSCORE Security Context used in the group, thus allowing the resource server(s) to verify the client's membership upon receiving the access token. Effectively, the profile enables fine-grained access control paired with secure group communication, in accordance with the Zero Trust principles.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-discussion-venues">
@@ -1121,7 +1118,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 30 December 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 29 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1319,25 +1316,28 @@ svg {
             <p id="section-toc.1-1.16.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-document-updates" class="internal xref">Document Updates</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.1">
-                <p id="section-toc.1-1.16.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-version-06-to-07" class="internal xref">Version -06 to -07</a></p>
+                <p id="section-toc.1-1.16.2.1.1"><a href="#appendix-C.1" class="auto internal xref">C.1</a>.  <a href="#name-version-07-to-08" class="internal xref">Version -07 to -08</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.2">
-                <p id="section-toc.1-1.16.2.2.1"><a href="#appendix-C.2" class="auto internal xref">C.2</a>.  <a href="#name-version-05-to-06" class="internal xref">Version -05 to -06</a></p>
+                <p id="section-toc.1-1.16.2.2.1"><a href="#appendix-C.2" class="auto internal xref">C.2</a>.  <a href="#name-version-06-to-07" class="internal xref">Version -06 to -07</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.3">
-                <p id="section-toc.1-1.16.2.3.1"><a href="#appendix-C.3" class="auto internal xref">C.3</a>.  <a href="#name-version-04-to-05" class="internal xref">Version -04 to -05</a></p>
+                <p id="section-toc.1-1.16.2.3.1"><a href="#appendix-C.3" class="auto internal xref">C.3</a>.  <a href="#name-version-05-to-06" class="internal xref">Version -05 to -06</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.4">
-                <p id="section-toc.1-1.16.2.4.1"><a href="#appendix-C.4" class="auto internal xref">C.4</a>.  <a href="#name-version-03-to-04" class="internal xref">Version -03 to -04</a></p>
+                <p id="section-toc.1-1.16.2.4.1"><a href="#appendix-C.4" class="auto internal xref">C.4</a>.  <a href="#name-version-04-to-05" class="internal xref">Version -04 to -05</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.5">
-                <p id="section-toc.1-1.16.2.5.1"><a href="#appendix-C.5" class="auto internal xref">C.5</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
+                <p id="section-toc.1-1.16.2.5.1"><a href="#appendix-C.5" class="auto internal xref">C.5</a>.  <a href="#name-version-03-to-04" class="internal xref">Version -03 to -04</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.6">
-                <p id="section-toc.1-1.16.2.6.1"><a href="#appendix-C.6" class="auto internal xref">C.6</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+                <p id="section-toc.1-1.16.2.6.1"><a href="#appendix-C.6" class="auto internal xref">C.6</a>.  <a href="#name-version-02-to-03" class="internal xref">Version -02 to -03</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.7">
-                <p id="section-toc.1-1.16.2.7.1"><a href="#appendix-C.7" class="auto internal xref">C.7</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
+                <p id="section-toc.1-1.16.2.7.1"><a href="#appendix-C.7" class="auto internal xref">C.7</a>.  <a href="#name-version-01-to-02" class="internal xref">Version -01 to -02</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16.2.8">
+                <p id="section-toc.1-1.16.2.8.1"><a href="#appendix-C.8" class="auto internal xref">C.8</a>.  <a href="#name-version-00-to-01" class="internal xref">Version -00 to -01</a></p>
 </li>
             </ul>
 </li>
@@ -1359,20 +1359,20 @@ svg {
 <p id="section-1-1">A number of applications rely on a group communication model where a client can access a resource hosted at multiple servers at once, e.g., over IP multicast. Typical examples include switching of luminaires, control of actuators, and distribution of software updates. Secure communication in the group can be achieved by sharing a set of keying material, which is typically provided upon joining the group.<a href="#section-1-1" class="pilcrow">¶</a></p>
 <p id="section-1-2">For some of such applications, it could be acceptable to enforce access control in a straightforward fashion. That is, any client authorized to join the group, hence to obtain the group keying material, can also be implicitly authorized to perform any action at any resource hosted at any server in the group. An example of an application where such implicit authorization might serve well is a simple lighting scenario, where the lightbulbs are the servers and the user account on an app on the user's phone is the client. In this case, it might be fine to not require additional authorization evidence from any user account, if it is acceptable that any current group member is also authorized to switch on and off any light, or to check the status of any light.<a href="#section-1-2" class="pilcrow">¶</a></p>
 <p id="section-1-3">However, in different instances of such applications, the approach above is not desirable, as different group members are intended to have different access rights to resources hosted at other group members. For instance, enforcing access control in accordance with a more fine-grained approach is required in the two following use cases.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">As a first case, an application provides control of smart locks acting as servers in the group, where: a first type of client, e.g., a user account of a child, is allowed to only query the status of the smart locks; while a second type of client, e.g., a user account of a parent, is allowed to both query and change the status of the smart locks. Further similar applications concern the enforcement of different sets of permissions in groups with sensor/actuator devices, e.g., thermostats acting as servers. Also, some group members may even be intended as servers only. Hence, they must be prevented from acting as clients altogether and from accessing resources at other servers in the group, especially when attempting to perform non-safe operations.<a href="#section-1-4" class="pilcrow">¶</a></p>
-<p id="section-1-5">As a second case, building automation scenarios often rely on servers that, under different circumstances, enforce different levels of priority for processing received commands. For instance, BACnet deployments consider multiple classes of clients, e.g., a normal light switch (C1) and an emergency fire panel (C2). Then, a C1 client is not allowed to override a command from a C2 client, until the latter relinquishes control at its higher priority. That is: i) only C2 clients should be able to adjust the minimum required level of priority on the servers, rightly locking out C1 clients if needed; and ii) when a server is set to accept only high-priority commands, only C2 clients should be able to perform such commands that are otherwise allowed also to C1 clients. Given the different maximum authority of different clients, fine-grained access control would effectively limit the execution of high- and emergency-priority commands only to devices that are in fact authorized to perform such actions. Besides, it would prevent a misconfigured or compromised device from initiating a high-priority command and lock out normal control.<a href="#section-1-5" class="pilcrow">¶</a></p>
+<p id="section-1-4">As a first case, an application provides control of smart locks acting as servers in the group, where: a first type of client, e.g., a user account of a child, is allowed to only query the status of the smart locks; a second type of client, e.g., a user account of a parent, is allowed to both query and change the status of the smart locks. Further similar applications concern the enforcement of different sets of permissions in groups with sensor/actuator devices, e.g., thermostats acting as servers. Also, some group members may even be intended as servers only. Hence, they must be prevented from acting as clients altogether and from accessing resources at other servers in the group, especially when attempting to perform non-safe operations.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">As a second case, building automation scenarios often rely on servers that, under different circumstances, enforce different levels of priority for processing received commands. For instance, BACnet deployments consider multiple classes of clients, e.g., a normal light switch (C1) and an emergency fire panel (C2). Then, a C1 client is not allowed to override a command from a C2 client, until the latter relinquishes control at its higher priority. That is: i) only C2 clients should be able to adjust the minimum required level of priority on the servers, rightly locking out C1 clients if needed; ii) when a server is set to accept only high-priority commands, only C2 clients should be able to perform such commands that are otherwise allowed also to C1 clients. Given the different maximum authority of different clients, fine-grained access control would effectively limit the execution of high- and emergency-priority commands only to devices that are in fact authorized to perform such actions. Besides, it would prevent a misconfigured or compromised device from initiating a high-priority command and lock out normal control.<a href="#section-1-5" class="pilcrow">¶</a></p>
 <p id="section-1-6">In the cases above, being a legitimate group member and storing the group keying material is not meant to imply any particular access rights. Instead, access control to the secure group communication channel and access control to the resource space provided by servers in the group should remain logically separated domains.<a href="#section-1-6" class="pilcrow">¶</a></p>
 <p id="section-1-7">This is aligned with the Zero Trust paradigm <span>[<a href="#NIST-800-207" class="cite xref">NIST-800-207</a>]</span>, which focuses on resource protection and builds on the premise that trust is never granted implicitly, but must be continually evaluated. In particular, Zero Trust protections involve "minimizing access to resources (such as data and compute resources and applications/services) to only those subjects and assets identified as needing access as well as continually authenticating and authorizing the identity and security posture of each access request."<a href="#section-1-7" class="pilcrow">¶</a></p>
 <p id="section-1-8">Furthermore, <span>[<a href="#NIST-800-207" class="cite xref">NIST-800-207</a>]</span> highlights how the Zero Trust goal is to "prevent unauthorized access to data and services coupled with making the access control enforcement as granular as possible", in order to "enforce least privileges needed to perform the action in the request."<a href="#section-1-8" class="pilcrow">¶</a></p>
 <p id="section-1-9">As a step in this direction, one can be tempted to introduce a different security group for each different set of access rights. However, this inconveniently results in additional keying material to distribute and manage. In particular, if there is a change in the access rights pertaining to a node, this requires evicting the node from the group, after which the node has to join a different group aligned with its new access rights. Moreover, the keying material of both groups would have to be renewed for their current members. Overall, this would have a non-negligible impact on operations and performance.<a href="#section-1-9" class="pilcrow">¶</a></p>
-<p id="section-1-10">Instead, a fine-grained yet flexible access control model can be enforced within the same group, by using the Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. That is, a client has to first obtain authorization credentials in the form of an access token and then upload it to the intended resource server(s) in the group, before accessing the target resources hosted at such resource server(s).<a href="#section-1-10" class="pilcrow">¶</a></p>
+<p id="section-1-10">Instead, a fine-grained yet flexible access control model can be enforced within the same group, by using the Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. That is, a client has to first obtain authorization credentials in the form of an access token and then upload it to the intended resource server(s) in the group, before accessing the target resources hosted at those resource server(s).<a href="#section-1-10" class="pilcrow">¶</a></p>
 <p id="section-1-11">The ACE framework delegates to separate profile documents how to secure communications between the client and the resource servers. However, each of the current profiles of ACE defined in <span>[<a href="#RFC9202" class="cite xref">RFC9202</a>]</span><span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span><span>[<a href="#RFC9431" class="cite xref">RFC9431</a>]</span><span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span> relies on a security protocol that cannot be used to protect one-to-many group messages, for example sent over IP multicast.<a href="#section-1-11" class="pilcrow">¶</a></p>
-<p id="section-1-12">This document specifies the "coap_group_oscore" profile of the ACE framework, according to which a client uses the Constrained Application Protocol (CoAP) <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span><span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span> to communicate with one or multiple resource servers that are members of an application group and share a common set of resources. The security protocol Group Object Security for Constrained RESTful Environments (Group OSCORE) <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span> is used to protect messages exchanged between the client and the resource servers. This requires that both the client and the resource servers have joined the same OSCORE group.<a href="#section-1-12" class="pilcrow">¶</a></p>
+<p id="section-1-12">This document specifies the "coap_group_oscore" profile of the ACE framework, according to which a client uses the Constrained Application Protocol (CoAP) <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span><span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span> to communicate with one or multiple resource servers that are members of an application group and share a common set of resources. The security protocol Group Object Security for Constrained RESTful Environments (Group OSCORE) <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span> is used to protect messages exchanged between the client and the resource servers. This requires that both the client and the resource servers have joined the same OSCORE group.<a href="#section-1-12" class="pilcrow">¶</a></p>
 <p id="section-1-13">This profile describes how access control is enforced for a client that has joined an OSCORE group, to access resources hosted by other members in that group. The client needs to join the OSCORE group before requesting an access token that indicates the client's authorization and access rights related to such resources in the group. The process for joining the OSCORE group through the respective Group Manager takes place separately from the process described in this document, and it is out of the scope of this profile.<a href="#section-1-13" class="pilcrow">¶</a></p>
 <p id="section-1-14">The client proves its authorization and access rights to the resource server(s) by using an access token that is bound to the client's public key used in the OSCORE group (the proof-of-possession key).<a href="#section-1-14" class="pilcrow">¶</a></p>
-<p id="section-1-15">This profile uses Group OSCORE to achieve server authentication and proof of possession of the client's private key used in the OSCORE group in question. Note that proof of possession is not achieved through a dedicated protocol element. Instead, it is achieved when the resource server receives from the client a message protected with Group OSCORE and successfully verifies source authentication of such message through the client's public key bound to the access token.<a href="#section-1-15" class="pilcrow">¶</a></p>
-<p id="section-1-16">Furthermore, this profile provides proof of the client's membership to the OSCORE group, by binding the access token to information that pertains to the Group OSCORE Security Context, as well as to the client's authentication credential used in the group and including the client's public key. This allows the resource server(s) in the group to verify the client's group membership upon receiving the access token.<a href="#section-1-16" class="pilcrow">¶</a></p>
-<p id="section-1-17">Object Security for Constrained RESTful Environments (OSCORE) <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> specifies how to use CBOR Object Signing and Encryption (COSE) <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span> to secure CoAP messages. Group OSCORE builds on OSCORE to provide secure group communication and ensures source authentication: by means of digital signatures embedded in the protected message (when using the group mode); or by protecting a message with pairwise keying material derived from the asymmetric keys of the two peers exchanging the message (when using the pairwise mode).<a href="#section-1-17" class="pilcrow">¶</a></p>
+<p id="section-1-15">This profile uses Group OSCORE to achieve server authentication and proof of possession of the client's private key used in the OSCORE group in question. Note that proof of possession is not achieved through a dedicated protocol element. Instead, it is achieved when the resource server receives from the client a message protected with Group OSCORE and successfully verifies source authentication of that message through the client's public key bound to the access token.<a href="#section-1-15" class="pilcrow">¶</a></p>
+<p id="section-1-16">Furthermore, this profile provides proof of the client's membership to the OSCORE group, by binding the access token to information that pertains to the Group OSCORE Security Context used in the group, as well as to the client's authentication credential used in the group and including the client's public key. This allows the resource server(s) in the group to verify the client's group membership upon receiving the access token.<a href="#section-1-16" class="pilcrow">¶</a></p>
+<p id="section-1-17">Object Security for Constrained RESTful Environments (OSCORE) <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> specifies how to use CBOR Object Signing and Encryption (COSE) <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span> to secure CoAP messages. Group OSCORE builds on OSCORE to provide secure group communication, and it ensures source authentication by means of digital signatures embedded in the protected message (when using the group mode) or by protecting a message with pairwise keying material derived from the asymmetric keys of the two peers exchanging the message (when using the pairwise mode).<a href="#section-1-17" class="pilcrow">¶</a></p>
 <div id="terminology">
 <section id="section-1.1">
         <h3 id="name-terminology">
@@ -1382,23 +1382,23 @@ svg {
 "<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
 described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
 appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">¶</a></p>
-<p id="section-1.1-2">Readers are expected to be familiar with the terms and concepts related to Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>, CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, and Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>. These especially include:<a href="#section-1.1-2" class="pilcrow">¶</a></p>
+<p id="section-1.1-2">Readers are expected to be familiar with the terms and concepts related to Concise Binary Object Representation (CBOR) <span>[<a href="#RFC8949" class="cite xref">RFC8949</a>]</span>, COSE <span>[<a href="#RFC9052" class="cite xref">RFC9052</a>]</span><span>[<a href="#RFC9053" class="cite xref">RFC9053</a>]</span>, CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span>, and Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>. These especially include:<a href="#section-1.1-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-3.1">
-            <p id="section-1.1-3.1.1">Group Manager, as the entity responsible for a set of groups where communications among members are secured with Group OSCORE.<a href="#section-1.1-3.1.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.1.1">Group Manager: the entity responsible for a set of groups where communications among members are secured with Group OSCORE.<a href="#section-1.1-3.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-1.1-3.2">
-            <p id="section-1.1-3.2.1">Authentication credential, as the set of information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of authentication credentials are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1.1-3.2.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-3.2.1">Authentication credential: information associated with an entity, including that entity's public key and parameters associated with the public key. Examples of formats of authentication credentials are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-1.1-3.2.1" class="pilcrow">¶</a></p>
 <p id="section-1.1-3.2.2">
-Members of an OSCORE group have an associated authentication credential in the format used within the group. As per <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-2.4" class="relref">Section 2.4</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, an authentication credential provides the public key as well as a comprehensive set of information related to the public key algorithm, including, e.g., the elliptic curve used (when applicable).<a href="#section-1.1-3.2.2" class="pilcrow">¶</a></p>
+Members of an OSCORE group have an associated authentication credential in the format used within the group. As per <span><a href="https://rfc-editor.org/rfc/rfc10021#section-2.4" class="relref">Section 2.4</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, an authentication credential provides the public key as well as a comprehensive set of information related to the public key algorithm, including, e.g., the elliptic curve used (when applicable).<a href="#section-1.1-3.2.2" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-1.1-4">Readers are also expected to be familiar with the terms and concepts described in the ACE framework for authentication and authorization <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>, as well as in the OSCORE profile of ACE <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>. The terminology for entities in the considered architecture is defined in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>. In particular, this includes client (C), resource server (RS), and authorization server (AS).<a href="#section-1.1-4" class="pilcrow">¶</a></p>
+<p id="section-1.1-4">Readers are also expected to be familiar with the terms and concepts described in the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> as well as in the OSCORE profile of ACE <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>. The terminology for entities in the considered architecture is defined in OAuth 2.0 <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>. In particular, this includes client (C), resource server (RS), and authorization server (AS).<a href="#section-1.1-4" class="pilcrow">¶</a></p>
 <p id="section-1.1-5">Note that the term "endpoint" is used here following its OAuth definition <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>, aimed at denoting resources such as /token and /introspect at the AS, and /authz-info at the RS. The CoAP definition, which is "[a]n entity participating in the CoAP protocol" <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, is not used in this document.<a href="#section-1.1-5" class="pilcrow">¶</a></p>
 <p id="section-1.1-6">Additionally, this document makes use of the following terminology.<a href="#section-1.1-6" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1.1-7.1">
-            <p id="section-1.1-7.1.1">Pairwise-only group: an OSCORE group that uses only the pairwise mode of Group OSCORE (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>).<a href="#section-1.1-7.1.1" class="pilcrow">¶</a></p>
+            <p id="section-1.1-7.1.1">Pairwise-only group: an OSCORE group that uses only the pairwise mode of Group OSCORE (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8" class="relref">Section 8</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>).<a href="#section-1.1-7.1.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
@@ -1408,7 +1408,7 @@ Members of an OSCORE group have an associated authentication credential in the f
         <h3 id="name-notations">
 <a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-notations" class="section-name selfRef">Notations</a>
         </h3>
-<p id="section-1.2-1">Examples throughout this document are expressed in CBOR diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span>. Diagnostic notation comments are often used to provide a textual representation of the parameters' keys and values.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+<p id="section-1.2-1">Examples throughout this document are expressed in CBOR extended diagnostic notation as defined in <span><a href="https://rfc-editor.org/rfc/rfc8949#section-8" class="relref">Section 8</a> of [<a href="#RFC8949" class="cite xref">RFC8949</a>]</span> and <span><a href="https://rfc-editor.org/rfc/rfc8610#appendix-G" class="relref">Appendix G</a> of [<a href="#RFC8610" class="cite xref">RFC8610</a>]</span> ("diagnostic notation"). Diagnostic notation comments are often used to provide a textual representation of the parameters' keys and values.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
 <p id="section-1.2-2">In the CBOR diagnostic notation used in this document, constructs of the form e'SOME_NAME' are replaced by the value assigned to SOME_NAME in the CDDL model shown in <a href="#fig-cddl-model" class="auto internal xref">Figure 8</a> of <a href="#sec-cddl-model" class="auto internal xref">Appendix B</a>. For example, {e'context_id_param': h'abcd0000', e'salt_input_param': h'00'} stands for {71: h'abcd0000', 72: h'00'}.<a href="#section-1.2-2" class="pilcrow">¶</a></p>
 <p id="section-1.2-3">Note to RFC Editor: Please delete the paragraph immediately preceding this note. Also, in the CBOR diagnostic notation used in this document, please replace the constructs of the form e'SOME_NAME' with the value assigned to SOME_NAME in the CDDL model shown in <a href="#fig-cddl-model" class="auto internal xref">Figure 8</a> of <a href="#sec-cddl-model" class="auto internal xref">Appendix B</a>. Finally, please delete this note.<a href="#section-1.2-3" class="pilcrow">¶</a></p>
 </section>
@@ -1420,9 +1420,9 @@ Members of an OSCORE group have an associated authentication credential in the f
       <h2 id="name-protocol-overview">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-protocol-overview" class="section-name selfRef">Protocol Overview</a>
       </h2>
-<p id="section-2-1">This section provides an overview of this profile, i.e., of how to use the ACE framework for authentication and authorization <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> when communications between a client and one or more resource servers are secured using Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">In this profile, access control is enforced for a client that has joined an OSCORE group, to access resources hosted by resource servers that are also members in the same group.<a href="#section-2-2" class="pilcrow">¶</a></p>
-<p id="section-2-3">After the client has joined the OSCORE group and as long as it is a member of that group, the client can send to the authorization server (AS) an access token request for issuing an access token that indicates the client's authorization and access rights related to such resources in the group.<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-1">This section provides an overview of this profile, i.e., of how to use the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> when communications between a client and one or more resource servers are secured using Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">In this profile, access control is enforced for a client that has joined an OSCORE group, to access resources hosted by resource servers that are members of the same group.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<p id="section-2-3">After the client has joined the OSCORE group and as long as it is a member of that group, the client can send an access token request to the AS for issuing an access token that indicates the client's authorization and access rights related to such resources in the group.<a href="#section-2-3" class="pilcrow">¶</a></p>
 <p id="section-2-4">If the request is granted, the AS replies to the client with a successful response. Also, the AS can provide the access token to the client by including it in the response, or instead upload the access token directly to the RS as per the alternative workflow defined in <span>[<a href="#I-D.ietf-ace-workflow-and-params" class="cite xref">I-D.ietf-ace-workflow-and-params</a>]</span>. The latter option is not detailed further in this document.<a href="#section-2-4" class="pilcrow">¶</a></p>
 <p id="section-2-5">In the case that the client has obtained an access token from the AS, the client uploads the access token to the RS, using the authz-info endpoint and mechanisms specified in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10" class="relref">Section 5.10</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. When using this profile, the communication with the authz-info endpoint is not protected.<a href="#section-2-5" class="pilcrow">¶</a></p>
 <p id="section-2-6">If the access token is valid, the RS relies on information in the access token and on the assistance of the Group Manager responsible for the group to verify the client's group membership in the group. If all verifications succeed, the RS replies to the client with a 2.01 (Created) response. Then, the RS associates the access token with the Recipient Context pertaining to the client, within the Group OSCORE Security Context used in the group.<a href="#section-2-6" class="pilcrow">¶</a></p>
@@ -1602,16 +1602,16 @@ Members of an OSCORE group have an associated authentication credential in the f
         </figcaption></figure>
 </div>
 <p id="section-2-11">As long as the client is a member of the OSCORE group and the access token previously uploaded at the RS is still valid, the client can contact the AS to ask for updating its access rights, through a process more efficient than that used for the first access token. To this end, the client can send to the AS an access token request similar to the initial one mentioned above that was sent when asking for the first access token.<a href="#section-2-11" class="pilcrow">¶</a></p>
-<p id="section-2-12">This latest access token request also includes a "token series identifier" provided by the AS in the response to the initial access token request, which allows the AS to retrieve the data that it previously shared with the client. The token series identifier is assigned by the AS and used to identify a series of access tokens, called a "token series" (see <a href="#sec-token-series" class="auto internal xref">Section 3.3</a>).<a href="#section-2-12" class="pilcrow">¶</a></p>
+<p id="section-2-12">This latest access token request also includes a "token series identifier" provided by the AS in the response to the initial access token request, which allows the AS to retrieve the data that it previously shared with the client. The token series identifier is assigned by the AS and is used to identify a series of access tokens, namely a "token series" (see <a href="#sec-token-series" class="auto internal xref">Section 3.3</a>).<a href="#section-2-12" class="pilcrow">¶</a></p>
 <p id="section-2-13">After the new issued access token is successfully uploaded at the RS and thus the client's access rights are updated accordingly, the new issued access token effectively becomes the latest in its token series also for the RS, but the token series identifier remains the same. When the latest access token of a token series becomes invalid (e.g., when it expires or gets revoked), that token series ends.<a href="#section-2-13" class="pilcrow">¶</a></p>
 <div id="sec-protocol-overview-pre-conditions">
 <section id="section-2.1">
         <h3 id="name-pre-conditions">
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-pre-conditions" class="section-name selfRef">Pre-Conditions</a>
         </h3>
-<p id="section-2.1-1">Using Group OSCORE to protect message exchanges between the client and the resource servers (RSs) requires that the client and the RSs have joined the same OSCORE group. This especially includes the derivation of the Group OSCORE Security Context and the assignment of unique Sender IDs to use in the group. Nodes can join the OSCORE group through the respective Group Manager, e.g., as specified in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
-<p id="section-2.1-2">The client needs to join the OSCORE group before requesting an access token that indicates the client's authorization and access rights in the group. After the client and RSs have joined the group, this profile enforces access control for the client to access resources on those RSs, by securely communicating with Group OSCORE.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
-<p id="section-2.1-3">Depending on the limited information initially available, the client may have to first discover the exact OSCORE group used by the RSs for the resources of interest, e.g., by using the approach defined in <span>[<a href="#I-D.tiloca-core-oscore-discovery" class="cite xref">I-D.tiloca-core-oscore-discovery</a>]</span>.<a href="#section-2.1-3" class="pilcrow">¶</a></p>
+<p id="section-2.1-1">Using Group OSCORE to protect message exchanges between the client and the RSs requires that the client and the RSs have joined the same OSCORE group. This especially includes the derivation of the Group OSCORE Security Context and the assignment of unique Sender IDs to use in the group. Nodes can join the OSCORE group through the respective Group Manager, e.g., as specified in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-6" class="relref">Section 6</a> of [<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-2">The client needs to join the OSCORE group before requesting an access token that indicates the client's authorization and access rights in the group. After the client and the RSs have joined the group, this profile enforces access control for the client to access resources on those RSs, by securely communicating with Group OSCORE.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
+<p id="section-2.1-3">Depending on the limited information initially available, the client may have to first discover the exact OSCORE group used by the RSs for the resources of interest. A possible approach to perform such a discovery is defined in <span>[<a href="#I-D.tiloca-core-oscore-discovery" class="cite xref">I-D.tiloca-core-oscore-discovery</a>]</span>.<a href="#section-2.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-protocol-overview-token-retrieval">
@@ -1621,10 +1621,10 @@ Members of an OSCORE group have an associated authentication credential in the f
         </h3>
 <p id="section-2.2-1">This profile requires that the client requests an access token from the AS for the resource(s) that it wants to access at the RS(s), by using the token endpoint as specified in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.8" class="relref">Section 5.8</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
 <p id="section-2.2-2">In general, different RSs can be associated with different authorization servers, even if the RSs are members of the same OSCORE group. However, assuming proper configurations and trust relationships, it is possible for multiple RSs associated with the same AS to be part of a single audience (i.e., a group-audience, see <span><a href="https://rfc-editor.org/rfc/rfc9200#section-6.9" class="relref">Section 6.9</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>). In such a case, the client can request a single access token intended for the group-audience, hence to all the RSs included therein. A particular group-audience might be defined as including all the RSs in the OSCORE group.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
-<p id="section-2.2-3">When requesting the first access token of a token series, the client <span class="bcp14">MUST</span> include in the access token request to the AS the Group Identifier of the OSCORE group, together with its own Sender ID and authentication credential used in that group. The AS <span class="bcp14">MUST</span> include these pieces of information in the access token issued for the client.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
+<p id="section-2.2-3">When requesting the first access token of a token series, the client <span class="bcp14">MUST</span> include the Group Identifier of the OSCORE group in the access token request to the AS, together with its own Sender ID and authentication credential used in that group. The AS <span class="bcp14">MUST</span> include these pieces of information in the access token issued for the client.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
 <p id="section-2.2-4">In such an access token request, the client can also include a proof-of-possession (PoP) evidence to prove possession of the private key corresponding to its own authentication credential to the AS. The PoP evidence is computed over a PoP input uniquely related to the secure communication association between the client and the AS. Including the PoP evidence is <span class="bcp14">OPTIONAL</span> under particular circumstances and is <span class="bcp14">REQUIRED</span> otherwise (see <a href="#sec-c-as-token-endpoint" class="auto internal xref">Section 3.2</a>).<a href="#section-2.2-4" class="pilcrow">¶</a></p>
 <p id="section-2.2-5">If the request from the client is granted, then the AS can include the issued access token in the access token response to the client, or instead upload the access token directly to the RS as per the Short Distribution Chain (SDC) workflow defined in <span>[<a href="#I-D.ietf-ace-workflow-and-params" class="cite xref">I-D.ietf-ace-workflow-and-params</a>]</span>. This document focuses on the former option (also shown in the example in <a href="#fig-protocol-overview" class="auto internal xref">Figure 1</a>), while the latter option is not detailed further here.<a href="#section-2.2-5" class="pilcrow">¶</a></p>
-<p id="section-2.2-6">The access token request and response exchanged between the client and the AS <span class="bcp14">MUST</span> be confidentiality-protected and <span class="bcp14">MUST</span> ensure authenticity. In this profile, it is <span class="bcp14">RECOMMENDED</span> to use OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> between the client and the AS, to reduce the number of libraries that the client has to support. Other protocols fulfilling the security requirements defined in Sections <a href="https://rfc-editor.org/rfc/rfc9200#section-5" class="relref">5</a> and <a href="https://rfc-editor.org/rfc/rfc9200#section-6" class="relref">6</a> of <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> <span class="bcp14">MAY</span> alternatively be used, such as TLS <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span> or DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span>.<a href="#section-2.2-6" class="pilcrow">¶</a></p>
+<p id="section-2.2-6">The access token request and response exchanged between the client and the AS <span class="bcp14">MUST</span> be confidentiality-protected and <span class="bcp14">MUST</span> ensure authenticity. In this profile, it is <span class="bcp14">RECOMMENDED</span> to use OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> between the client and the AS, to reduce the number of libraries that the client has to support. Other protocols fulfilling the security requirements defined in Sections <a href="https://rfc-editor.org/rfc/rfc9200#section-5" class="relref">5</a> and <a href="https://rfc-editor.org/rfc/rfc9200#section-6" class="relref">6</a> of <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> <span class="bcp14">MAY</span> alternatively be used, such as TLS <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> or DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span>.<a href="#section-2.2-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-protocol-overview-token-posting">
@@ -1632,10 +1632,10 @@ Members of an OSCORE group have an associated authentication credential in the f
         <h3 id="name-access-token-uploading">
 <a href="#section-2.3" class="section-number selfRef">2.3. </a><a href="#name-access-token-uploading" class="section-name selfRef">Access Token Uploading</a>
         </h3>
-<p id="section-2.3-1">After having obtained the access token from the AS, the client uploads the access token to the RS, by sending a POST request to the authz-info endpoint and using the mechanisms specified in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10" class="relref">Section 5.10</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. When using this profile, the communication that C has with the authz-info endpoint is not protected.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
+<p id="section-2.3-1">After having obtained the access token from the AS, the client uploads the access token at the RS, by sending a POST request to the authz-info endpoint and using the mechanisms specified in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10" class="relref">Section 5.10</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. When using this profile, the communication that C has with the authz-info endpoint is not protected.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
 <p id="section-2.3-2">When verifying the first access token of a token series (see <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10.1.1" class="relref">Section 5.10.1.1</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>), the RS joins the pertaining OSCORE group if it has not already (see <a href="#sec-rs-c-created" class="auto internal xref">Section 4.2</a> for further details).<a href="#section-2.3-2" class="pilcrow">¶</a></p>
-<p id="section-2.3-3">If the access token is valid, the RS replies to the POST request with a 2.01 (Created) response. Also, the RS associates the access token with the Recipient Context pertaining to the client, within the Group OSCORE Security Context used in the OSCORE group. In practice, the RS maintains a collection of Security Contexts with associated authorization information, for all the clients that it is currently communicating with. The authorization information is a policy that is used as input when processing requests from those clients to access resources at the RS.<a href="#section-2.3-3" class="pilcrow">¶</a></p>
-<p id="section-2.3-4">After that, the RS associates the access token with the following pieces of information: i) the identifier of the token series which the access token belongs to; ii) the target audience for which the access token is issued; and iii) the authentication credential of the client in the OSCORE group (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-2" class="relref">Section 2</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>). Such pieces of information are specified by corresponding elements of the access token (see <a href="#sec-as-c-token" class="auto internal xref">Section 3.4</a>).<a href="#section-2.3-4" class="pilcrow">¶</a></p>
+<p id="section-2.3-3">If the access token is valid, the RS replies to the POST request with a 2.01 (Created) response. Also, the RS associates the access token with the Recipient Context pertaining to the client, within the Group OSCORE Security Context used in the OSCORE group. In practice, the RS maintains a collection of Recipient Contexts with associated authorization information, for all the clients that it is currently communicating with. The authorization information is a policy that is used as input when processing requests from those clients to access resources at the RS.<a href="#section-2.3-3" class="pilcrow">¶</a></p>
+<p id="section-2.3-4">After that, the RS associates the access token with the following pieces of information: i) the identifier of the token series which the access token belongs to; ii) the target audience for which the access token is issued; and iii) the authentication credential of the client in the OSCORE group (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-2" class="relref">Section 2</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>). Such pieces of information are specified by corresponding elements of the access token (see <a href="#sec-as-c-token" class="auto internal xref">Section 3.4</a>).<a href="#section-2.3-4" class="pilcrow">¶</a></p>
 <p id="section-2.3-5">The above has considered an access token intended for a single RS. However, as discussed in <a href="#sec-protocol-overview-token-retrieval" class="auto internal xref">Section 2.2</a>, an access token can be intended for a group-audience including multiple RSs in the OSCORE group. In such a case, the client could efficiently upload the access token to many or all of those RSs at once (e.g., over IP multicast), after which each RS individually performs the same steps described above.<a href="#section-2.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1644,9 +1644,9 @@ Members of an OSCORE group have an associated authentication credential in the f
         <h3 id="name-secure-communication">
 <a href="#section-2.4" class="section-number selfRef">2.4. </a><a href="#name-secure-communication" class="section-name selfRef">Secure Communication</a>
         </h3>
-<p id="section-2.4-1">The client can send a CoAP request protected with Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span> to the RS. This can be a unicast request targeting the RS <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, or a one-to-many group request (e.g., over IP multicast) <span>[<a href="#I-D.ietf-core-groupcomm-bis" class="cite xref">I-D.ietf-core-groupcomm-bis</a>]</span> targeting the OSCORE group where the RS is also a member.<a href="#section-2.4-1" class="pilcrow">¶</a></p>
-<p id="section-2.4-2">To this end, the client uses the Group OSCORE Security Context already established upon joining the OSCORE group, unless it has a more recent Security Context that has been established in the group as a result of a group rekeying (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-12.2" class="relref">Section 12.2</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>).<a href="#section-2.4-2" class="pilcrow">¶</a></p>
-<p id="section-2.4-3">When the client sends to the RS a request protected with the Group OSCORE Security Context and the RS successfully verifies the request, the RS authenticates the client as a legitimate member of the OSCORE group. After that, if the target resource requires authorization, the RS performs access rights verification as per the access token associated with the Recipient Context pertaining to the client, which was used to verify the request and is included in the Group OSCORE Security Context used in the group.<a href="#section-2.4-3" class="pilcrow">¶</a></p>
+<p id="section-2.4-1">The client can send a CoAP request protected with Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span> to the RS. This can be a unicast request targeting the RS <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span>, or a one-to-many group request (e.g., over IP multicast) <span>[<a href="#RFC10020" class="cite xref">RFC10020</a>]</span> targeting the OSCORE group where the RS is also a member.<a href="#section-2.4-1" class="pilcrow">¶</a></p>
+<p id="section-2.4-2">To this end, the client uses the Group OSCORE Security Context established upon joining the OSCORE group, unless it has a more recent Group OSCORE Security Context that has been established in the group as a result of a group rekeying (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>).<a href="#section-2.4-2" class="pilcrow">¶</a></p>
+<p id="section-2.4-3">When the client sends a request protected with the Group OSCORE Security Context to the RS and the RS successfully verifies the request, the RS authenticates the client as a legitimate member of the OSCORE group. After that, if the target resource requires authorization, the RS performs access rights verification as per the access token associated with the Recipient Context pertaining to the client, which was used to verify the request and is included in the Group OSCORE Security Context used in the group.<a href="#section-2.4-3" class="pilcrow">¶</a></p>
 <p id="section-2.4-4">The RS may send a response back to the client, also protecting it with Group OSCORE.<a href="#section-2.4-4" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -1658,7 +1658,7 @@ Members of an OSCORE group have an associated authentication credential in the f
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-client-as-communication" class="section-name selfRef">Client-AS Communication</a>
       </h2>
 <p id="section-3-1">This section details the access token request that the client sends to the token endpoint of the AS, as well as the related access token response.<a href="#section-3-1" class="pilcrow">¶</a></p>
-<p id="section-3-2">The access token <span class="bcp14">MUST</span> be bound to the public key of the client as proof-of-possession (PoP) key, which is included in the client's authentication credential specified in the access token.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<p id="section-3-2">The access token <span class="bcp14">MUST</span> be bound to the public key of the client as PoP key, which is included in the client's authentication credential specified in the access token.<a href="#section-3-2" class="pilcrow">¶</a></p>
 <div id="sec-c-as-comm-preliminary-ops">
 <section id="section-3.1">
         <h3 id="name-preliminary-operations">
@@ -1723,7 +1723,7 @@ The inner confirmation value of the 'req_cnf' parameter <span class="bcp14">MUST
 <p id="section-3.2-3.3.3">
 At the time of writing this specification, acceptable formats of authentication credentials in Group OSCORE are CBOR Web Tokens (CWTs) and CWT Claims Sets (CCSs) <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>, X.509 certificates <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>, and C509 certificates <span>[<a href="#I-D.ietf-cose-cbor-encoded-cert" class="cite xref">I-D.ietf-cose-cbor-encoded-cert</a>]</span>.<a href="#section-3.2-3.3.3" class="pilcrow">¶</a></p>
 <p id="section-3.2-3.3.4">
-Further formats may be available in the future and would be acceptable to use as long as they comply with the criteria compiled in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-2.4" class="relref">Section 2.4</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>. In particular, an authentication credential has to explicitly include the public key as well as a comprehensive set of information related to the public key algorithm, including, e.g., the elliptic curve used (when applicable).<a href="#section-3.2-3.3.4" class="pilcrow">¶</a></p>
+Further formats may be available in the future and would be acceptable to use as long as they comply with the criteria compiled in <span><a href="https://rfc-editor.org/rfc/rfc10021#section-2.4" class="relref">Section 2.4</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>. In particular, an authentication credential has to explicitly include the public key as well as a comprehensive set of information related to the public key algorithm, including, e.g., the elliptic curve used (when applicable).<a href="#section-3.2-3.3.4" class="pilcrow">¶</a></p>
 <p id="section-3.2-3.3.5">
 Note that C might have previously uploaded AUTH_CRED_C to the Group Manager as provided within a chain or a bag (e.g., as the end-entity certificate in a chain of certificates). For example, such uploading can rely on the 'client_cred' parameter of a Join Request or of an Authentication Credential Update Request sent to the Group Manager as specified in Sections <a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-6.1" class="relref">6.1</a> and <a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-9.4" class="relref">9.4</a> of <span>[<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span>.<a href="#section-3.2-3.3.5" class="pilcrow">¶</a></p>
 <p id="section-3.2-3.3.6">
@@ -1736,7 +1736,7 @@ In such a case, the inner confirmation value of the 'req_cnf' parameter <span cl
 [ As to C509 certificates, the CWT Confirmation Methods 'c5b' and 'c5c' are under pending registration requested by draft-ietf-ace-edhoc-oscore-profile. ]<a href="#section-3.2-3.3.9" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-3.2-4">Furthermore, the payload of the request can include exactly one of the two following parameters, specifying a proof-of-possession (PoP) evidence computed by the client.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">Furthermore, the payload of the request can include exactly one of the two following parameters, specifying a PoP evidence computed by the client.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.2-5.1">
             <p id="section-3.2-5.1.1">'client_cred_verify', defined in <a href="#client_cred_verify" class="auto internal xref">Section 3.2.3</a> of this document, specifying the client's PoP evidence as a signature, which is computed as defined later in this section. This parameter <span class="bcp14">MUST NOT</span> be included if the OSCORE group is a pairwise-only group.<a href="#section-3.2-5.1.1" class="pilcrow">¶</a></p>
@@ -1765,7 +1765,7 @@ In such a case, the inner confirmation value of the 'req_cnf' parameter <span cl
             </ul>
 </li>
           <li class="normal" id="section-3.2-10.2">
-            <p id="section-3.2-10.2.1">If the client and the AS communicate over TLS 1.3 <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span> or DTLS 1.3 <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span>, the PoP input is an exporter value computed as defined in <span><a href="https://rfc-editor.org/rfc/rfc8446#section-7.5" class="relref">Section 7.5</a> of [<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>, using the following inputs:<a href="#section-3.2-10.2.1" class="pilcrow">¶</a></p>
+            <p id="section-3.2-10.2.1">If the client and the AS communicate over TLS 1.3 <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span> or DTLS 1.3 <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span>, the PoP input is an exporter value computed as defined in <span><a href="https://rfc-editor.org/rfc/rfc9846#section-7.5" class="relref">Section 7.5</a> of [<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>, using the following inputs:<a href="#section-3.2-10.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.2-10.2.2.1">
                 <p id="section-3.2-10.2.2.1.1">The exporter label "EXPORTER-ACE-PoP-Input-Client-AS" registered in <a href="#iana-tls-exporter-label" class="auto internal xref">Section 12.6</a> of this document.<a href="#section-3.2-10.2.2.1.1" class="pilcrow">¶</a></p>
@@ -2034,7 +2034,7 @@ Payload:
             <p id="section-3.3-7.2.1">Issued for the same RS as identified by the targeted audience.<a href="#section-3.3-7.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-3.3-8">If the access token is issued for a group-audience (see <span><a href="https://rfc-editor.org/rfc/rfc9200#section-6.9" class="relref">Section 6.9</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>), the token series is associated with all the resource servers in the group-audience. In such case, what is defined above applies, with the difference that the resource servers as identified by the targeted group-audience are collectively considered.<a href="#section-3.3-8" class="pilcrow">¶</a></p>
+<p id="section-3.3-8">If the access token is issued for a group-audience (see <span><a href="https://rfc-editor.org/rfc/rfc9200#section-6.9" class="relref">Section 6.9</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>), the token series is associated with all the resource servers in the group-audience. In such a case, what is defined above applies, with the difference that the resource servers as identified by the targeted group-audience are collectively considered.<a href="#section-3.3-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-as-c-token">
@@ -2061,7 +2061,7 @@ Alternatively, a further entity in a trust relationship with the AS might have a
 </li>
         </ul>
 <p id="section-3.4-5">If both the 'client_cred_verify' and 'client_cred_verify_mac' parameters are present, then the AS <span class="bcp14">MUST</span> consider the access token request to be invalid.<a href="#section-3.4-5" class="pilcrow">¶</a></p>
-<p id="section-3.4-6">If the access token request specifies either the 'client_cred_verify' parameter or the 'client_cred_verify_mac' parameter, then the AS <span class="bcp14">MUST</span> verify the proof-of-possession (PoP) evidence specified therein. In particular, the AS proceeds as follows.<a href="#section-3.4-6" class="pilcrow">¶</a></p>
+<p id="section-3.4-6">If the access token request specifies either the 'client_cred_verify' parameter or the 'client_cred_verify_mac' parameter, then the AS <span class="bcp14">MUST</span> verify the PoP evidence specified therein. In particular, the AS proceeds as follows.<a href="#section-3.4-6" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.4-7.1">
             <p id="section-3.4-7.1.1">As PoP input, the AS uses the same value that the client used (see <a href="#sec-c-as-token-endpoint" class="auto internal xref">Section 3.2</a>).<a href="#section-3.4-7.1.1" class="pilcrow">¶</a></p>
@@ -2111,7 +2111,7 @@ Practically, this is not an issue, since the same ECDH algorithm is used by RSs 
             <p id="section-3.4-12.5.1">If the issued access token is not the first one of a token series, the AS <span class="bcp14">MUST NOT</span> include the 'token_series_id' parameter in the access token response.<a href="#section-3.4-12.5.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-3.4-13">According to this document, the AS includes the 'access_token' parameter in the access token response, specifying the issued access token. The alternative Short Distribution Chain (SDC) workflow where the access token is uploaded by the AS directly to the RS is described in <span>[<a href="#I-D.ietf-ace-workflow-and-params" class="cite xref">I-D.ietf-ace-workflow-and-params</a>]</span>.<a href="#section-3.4-13" class="pilcrow">¶</a></p>
+<p id="section-3.4-13">According to this document, the AS includes the 'access_token' parameter in the access token response, specifying the issued access token. The alternative SDC workflow where the access token is uploaded by the AS directly to the RS is described in <span>[<a href="#I-D.ietf-ace-workflow-and-params" class="cite xref">I-D.ietf-ace-workflow-and-params</a>]</span>.<a href="#section-3.4-13" class="pilcrow">¶</a></p>
 <p id="section-3.4-14"><a href="#fig-example-AS-to-C" class="auto internal xref">Figure 5</a> shows an example of access token response, where the access token has been truncated for readability.<a href="#section-3.4-14" class="pilcrow">¶</a></p>
 <span id="name-example-as-to-c-access-toke"></span><div id="fig-example-AS-to-C">
 <figure id="figure-5">
@@ -2304,7 +2304,7 @@ A9                                      # map(9)
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-client-rs-communication" class="section-name selfRef">Client-RS Communication</a>
       </h2>
 <p id="section-4-1">This section details the POST request and response to the authz-info endpoint between the client and the RS.<a href="#section-4-1" class="pilcrow">¶</a></p>
-<p id="section-4-2">The proof of possession required to bind the access token to the client is explicitly performed when the RS receives and verifies a request from the client protected with Group OSCORE, either with the group mode (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>) or with the pairwise mode (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>).<a href="#section-4-2" class="pilcrow">¶</a></p>
+<p id="section-4-2">The proof of possession required to bind the access token to the client is explicitly performed when the RS receives and verifies a request from the client protected with Group OSCORE, either with the group mode (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-7" class="relref">Section 7</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>) or with the pairwise mode (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8" class="relref">Section 8</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>).<a href="#section-4-2" class="pilcrow">¶</a></p>
 <p id="section-4-3">In particular, the RS uses the client's public key bound to the access token, either when verifying the signature of the request (if protected with the group mode), or when verifying the request as integrity-protected with pairwise keying material derived from the two peers' authentication credentials and asymmetric keys (if protected with the pairwise mode). In either case, the RS also authenticates the client.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-4">Similarly, when receiving a protected response from the RS, the client uses the RS' public key either when verifying the signature of the response (if protected with the group mode), or when verifying the response as integrity-protected with pairwise keying material derived from the two peers' authentication credentials and asymmetric keys (if protected with the pairwise mode). In either case, the client also authenticates the RS. Mutual authentication is only achieved after the client has successfully verified the protected response from the RS.<a href="#section-4-4" class="pilcrow">¶</a></p>
 <p id="section-4-5">Therefore, an attacker using a stolen access token cannot generate a valid Group OSCORE message as protected through the client's private key, and thus cannot prove possession of the PoP key bound to the access token. Also, if a client legitimately owns an access token but has not joined the OSCORE group, it cannot generate a valid Group OSCORE message, as it does not store the necessary keying material shared among the group members.<a href="#section-4-5" class="pilcrow">¶</a></p>
@@ -2352,7 +2352,7 @@ Otherwise, the RS retrieves from the access token:<a href="#section-4.2-6.1.3" c
 <p id="section-4.2-6.2.2">
 By performing the operation specified in <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21#section-9.10" class="relref">Section 9.10</a> of [<a href="#I-D.ietf-ace-key-groupcomm-oscore" class="cite xref">I-D.ietf-ace-key-groupcomm-oscore</a>]</span> for the realization of Group Manager defined in that document, the RS can rely on GID* to retrieve from the Group Manager the group name and the URI of the group-membership resource at the Group Manager for joining the group.<a href="#section-4.2-6.2.2" class="pilcrow">¶</a></p>
 <p id="section-4.2-6.2.3">
-Note that, due to the RS joining the group, the Group Manager performs a group rekeying if required by the application (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-12.2" class="relref">Section 12.2</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>). This results in changing the Gid used in the group, which is handled as defined later below.<a href="#section-4.2-6.2.3" class="pilcrow">¶</a></p>
+Note that, due to the RS joining the group, the Group Manager performs a group rekeying if required by the application (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>). This results in changing the Gid used in the group, which is handled as defined later below.<a href="#section-4.2-6.2.3" class="pilcrow">¶</a></p>
 <p id="section-4.2-6.2.4">
 Irrespective of what is indicated by the access token, the process by which the RS joins OSCORE groups has to be aligned and consistent with the set of groups that the RS intends to be a member of and is authorized to join at the responsible Group Manager.<a href="#section-4.2-6.2.4" class="pilcrow">¶</a></p>
 <p id="section-4.2-6.2.5">
@@ -2446,7 +2446,7 @@ The process above is successful if and only if the RS receives a successful resp
           <h4 id="name-client-side">
 <a href="#section-4.3.1" class="section-number selfRef">4.3.1. </a><a href="#name-client-side" class="section-name selfRef">Client Side</a>
           </h4>
-<p id="section-4.3.1-1">After having received the 2.01 (Created) response from the RS, following the POST request to the authz-info endpoint, the client communicates with the RS, e.g., by sending to the RS a request protected with Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>.<a href="#section-4.3.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.1-1">After having received the 2.01 (Created) response from the RS, following the POST request to the authz-info endpoint, the client communicates with the RS, e.g., by sending to the RS a request protected with Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>.<a href="#section-4.3.1-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.1-2">When communicating with the RS to access the resources as specified by the authorization information in the access token, the client <span class="bcp14">MUST</span> use the Group OSCORE Security Context that is used in the OSCORE group pertaining to the access token, i.e., the group that the client referred to when requesting the access token to the AS (see <a href="#sec-c-as-token-endpoint" class="auto internal xref">Section 3.2</a>).<a href="#section-4.3.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2455,7 +2455,7 @@ The process above is successful if and only if the RS receives a successful resp
           <h4 id="name-resource-server-side">
 <a href="#section-4.3.2" class="section-number selfRef">4.3.2. </a><a href="#name-resource-server-side" class="section-name selfRef">Resource Server Side</a>
           </h4>
-<p id="section-4.3.2-1">After successful validation of the access token as defined in <a href="#sec-rs-c-created" class="auto internal xref">Section 4.2</a> and after having sent the 2.01 (Created) response, the RS communicates with the client using Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>.<a href="#section-4.3.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.3.2-1">After successful validation of the access token as defined in <a href="#sec-rs-c-created" class="auto internal xref">Section 4.2</a> and after having sent the 2.01 (Created) response, the RS communicates with the client using Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>.<a href="#section-4.3.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.3.2-2">For every incoming request, if Group OSCORE verification succeeds, the verification of access rights is performed as described in <a href="#sec-c-rs-access-rights" class="auto internal xref">Section 4.5</a>.<a href="#section-4.3.2-2" class="pilcrow">¶</a></p>
 <p id="section-4.3.2-3">In the case that the RS receives a request protected with a Group OSCORE Security Context CTX, it successfully verifies the request, and the target resource requires authorization, then the RS checks whether it stores a valid access token associated with the Recipient Context pertaining to the client that is included within CTX and was used to verify the request. If the RS does not store such an access token, the RS <span class="bcp14">MUST</span> reply with a 4.01 (Unauthorized) error response protected with CTX.<a href="#section-4.3.2-3" class="pilcrow">¶</a></p>
 <p id="section-4.3.2-4">Given a Recipient Context within a Group OSCORE Security Context, the RS <span class="bcp14">MUST</span> delete every access token associated with that Recipient Context if any of the following occurs:<a href="#section-4.3.2-4" class="pilcrow">¶</a></p>
@@ -2496,7 +2496,7 @@ The process above is successful if and only if the RS receives a successful resp
         <h3 id="name-access-rights-verification">
 <a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-access-rights-verification" class="section-name selfRef">Access Rights Verification</a>
         </h3>
-<p id="section-4.5-1">The RS <span class="bcp14">MUST</span> follow the procedures defined in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10.2" class="relref">Section 5.10.2</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. If an RS receives a request protected with Group OSCORE from a client, the RS processes the request according to <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, using the Recipient Context pertaining to the client that is included within the Group OSCORE Security Context used in the group.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
+<p id="section-4.5-1">The RS <span class="bcp14">MUST</span> follow the procedures defined in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10.2" class="relref">Section 5.10.2</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. If an RS receives a request protected with Group OSCORE from a client, the RS processes the request according to <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, using the Recipient Context pertaining to the client that is included within the Group OSCORE Security Context used in the group.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
 <p id="section-4.5-2">If the Group OSCORE verification succeeds and the target resource requires authorization, the RS retrieves the authorization information from the access token associated with the Recipient Context used to verify the request.<a href="#section-4.5-2" class="pilcrow">¶</a></p>
 <p id="section-4.5-3">Then, the RS <span class="bcp14">MUST</span> verify that the action requested on the resource is authorized.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
 <p id="section-4.5-4">If the RS has no valid access token for the client, the RS <span class="bcp14">MUST</span> reject the request and <span class="bcp14">MUST</span> reply to the client with a 4.01 (Unauthorized) error response.<a href="#section-4.5-4" class="pilcrow">¶</a></p>
@@ -2509,7 +2509,7 @@ The process above is successful if and only if the RS receives a successful resp
         <h3 id="name-storing-multiple-access-tok">
 <a href="#section-4.6" class="section-number selfRef">4.6. </a><a href="#name-storing-multiple-access-tok" class="section-name selfRef">Storing Multiple Access Tokens per PoP Key</a>
         </h3>
-<p id="section-4.6-1">According to <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10.1" class="relref">Section 5.10.1</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>, an RS is recommended to store only one access token per proof-of-possession (PoP) key and to supersede such an access token when receiving and successfully validating a new one bound to the same PoP key.<a href="#section-4.6-1" class="pilcrow">¶</a></p>
+<p id="section-4.6-1">According to <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.10.1" class="relref">Section 5.10.1</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>, an RS is recommended to store only one access token per PoP key and to supersede such an access token when receiving and successfully validating a new one bound to the same PoP key.<a href="#section-4.6-1" class="pilcrow">¶</a></p>
 <p id="section-4.6-2">However, when using the profile specified in this document, an RS might practically have to deviate from that recommendation and store multiple access tokens bound to the same PoP key, i.e., to the same public authentication credential of a client.<a href="#section-4.6-2" class="pilcrow">¶</a></p>
 <p id="section-4.6-3">For example, this can occur in the following cases.<a href="#section-4.6-3" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -2548,7 +2548,7 @@ Both T1 and T2 are going to be bound to the same PoP key specified by AUTH_CRED_
 When using the profile specified in this document, the RS should be ready to store at minimum one access token per PoP key per OSCORE group it is (going to be) a member of (although, per the previous point, even this can still be limiting).<a href="#section-4.6-4.2.5" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-4.6-4.3">
-            <p id="section-4.6-4.3.1">The RS uses both the profile specified in this document and a different transport profile of ACE that also relies on asymmetric PoP keys, e.g., the EDHOC and OSCORE profile defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>.<a href="#section-4.6-4.3.1" class="pilcrow">¶</a></p>
+            <p id="section-4.6-4.3.1">The RS uses both the profile specified in this document and a different transport profile of ACE that also relies on asymmetric PoP keys, e.g., the LAKE and OSCORE profile defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>.<a href="#section-4.6-4.3.1" class="pilcrow">¶</a></p>
 <p id="section-4.6-4.3.2">
 In such a case, a client C with public authentication credential AUTH_CRED_C can request two access tokens T1 and T2 from the AS, such that:<a href="#section-4.6-4.3.2" class="pilcrow">¶</a></p>
 <ul class="normal">
@@ -2556,7 +2556,7 @@ In such a case, a client C with public authentication credential AUTH_CRED_C can
                 <p id="section-4.6-4.3.3.1.1">T1 targets RS and is meant to be used according to the Group OSCORE profile defined in this document; and<a href="#section-4.6-4.3.3.1.1" class="pilcrow">¶</a></p>
 </li>
               <li class="normal" id="section-4.6-4.3.3.2">
-                <p id="section-4.6-4.3.3.2.1">T2 targets RS and is meant to be used according to the EDHOC and OSCORE profile defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>.<a href="#section-4.6-4.3.3.2.1" class="pilcrow">¶</a></p>
+                <p id="section-4.6-4.3.3.2.1">T2 targets RS and is meant to be used according to the LAKE and OSCORE profile defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>.<a href="#section-4.6-4.3.3.2.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 <p id="section-4.6-4.3.4">
@@ -2626,7 +2626,7 @@ When using multiple transport profiles of ACE that rely on asymmetric PoP keys, 
               <p id="section-5-3.1.2.3.1">The new authentication credential that it uses in the OSCORE group, as the inner confirmation value of the 'req_cnf' parameter.<a href="#section-5-3.1.2.3.1" class="pilcrow">¶</a></p>
 </li>
             <li class="normal" id="section-5-3.1.2.4">
-              <p id="section-5-3.1.2.4.1">Optionally, the proof-of-possession (PoP) evidence corresponding to the public key of the new authentication credential, as the value of the 'client_cred_verify' or 'client_cred_verify_mac' parameter.<a href="#section-5-3.1.2.4.1" class="pilcrow">¶</a></p>
+              <p id="section-5-3.1.2.4.1">Optionally, the PoP evidence corresponding to the public key of the new authentication credential, as the value of the 'client_cred_verify' or 'client_cred_verify_mac' parameter.<a href="#section-5-3.1.2.4.1" class="pilcrow">¶</a></p>
 <p id="section-5-3.1.2.4.2">
 The possible omission of the PoP evidence is based on the same criteria that are defined in <a href="#sec-c-as-token-endpoint" class="auto internal xref">Section 3.2</a>.<a href="#section-5-3.1.2.4.2" class="pilcrow">¶</a></p>
 </li>
@@ -2644,7 +2644,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
       <h2 id="name-secure-communication-with-t">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-secure-communication-with-t" class="section-name selfRef">Secure Communication with the AS</a>
       </h2>
-<p id="section-6-1">As specified in the ACE framework (see Sections <a href="https://rfc-editor.org/rfc/rfc9200#section-5.8" class="relref">5.8</a> and <a href="https://rfc-editor.org/rfc/rfc9200#section-5.9" class="relref">5.9</a> of <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>), the requesting entity (client and/or RS) and the AS communicate via the token or introspect endpoint. When using this profile, the use of CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> and OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> for this communication is <span class="bcp14">RECOMMENDED</span>, in order to reduce the number of libraries that C and RS have to support. Other protocols fulfilling the security requirements defined in Sections <a href="https://rfc-editor.org/rfc/rfc9200#section-5" class="relref">5</a> and <a href="https://rfc-editor.org/rfc/rfc9200#section-6" class="relref">6</a> of <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> (such as HTTP and DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> or TLS <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>) <span class="bcp14">MAY</span> be used instead.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">As specified in the ACE framework (see Sections <a href="https://rfc-editor.org/rfc/rfc9200#section-5.8" class="relref">5.8</a> and <a href="https://rfc-editor.org/rfc/rfc9200#section-5.9" class="relref">5.9</a> of <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>), the requesting entity (client and/or RS) and the AS communicate via the token or introspect endpoint. When using this profile, the use of CoAP <span>[<a href="#RFC7252" class="cite xref">RFC7252</a>]</span> and OSCORE <span>[<a href="#RFC8613" class="cite xref">RFC8613</a>]</span> for this communication is <span class="bcp14">RECOMMENDED</span>, in order to reduce the number of libraries that the client and the RS have to support. Other protocols fulfilling the security requirements defined in Sections <a href="https://rfc-editor.org/rfc/rfc9200#section-5" class="relref">5</a> and <a href="https://rfc-editor.org/rfc/rfc9200#section-6" class="relref">6</a> of <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> (such as HTTP and DTLS <span>[<a href="#RFC9147" class="cite xref">RFC9147</a>]</span> or TLS <span>[<a href="#RFC9846" class="cite xref">RFC9846</a>]</span>) <span class="bcp14">MAY</span> be used instead.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <p id="section-6-2">If OSCORE is used, the requesting entity and the AS are expected to have a pre-established Security Context in place. How this Security Context is established is out of the scope of this profile. Furthermore, the requesting entity and the AS communicate using OSCORE through the token endpoint as specified in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.8" class="relref">Section 5.8</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span> and through the introspect endpoint as specified in <span><a href="https://rfc-editor.org/rfc/rfc9200#section-5.9" class="relref">Section 5.9</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2663,10 +2663,10 @@ The possible omission of the PoP evidence is based on the same criteria that are
 </li>
       </ul>
 <p id="section-7-3">The client or RS can obtain a new Group OSCORE Security Context by re-joining the OSCORE group. In such a case, the client requests a new access token to be uploaded to the RS.<a href="#section-7-3" class="pilcrow">¶</a></p>
-<p id="section-7-4">Note that a Group OSCORE Security Context CTX_OLD can be renewed by the Group Manager through a group rekeying process (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-12.2" class="relref">Section 12.2</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>), establishing a Group OSCORE Security Context CTX_NEW that supersedes CTX_OLD. In such case:<a href="#section-7-4" class="pilcrow">¶</a></p>
+<p id="section-7-4">Note that a Group OSCORE Security Context CTX_OLD can be renewed by the Group Manager through a group rekeying process (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-12.2" class="relref">Section 12.2</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>), establishing a Group OSCORE Security Context CTX_NEW that supersedes CTX_OLD. In such a case:<a href="#section-7-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-7-5.1">
-          <p id="section-7-5.1.1">The RS considers the associations that stored access tokens have with Recipient Contexts within CTX_OLD, and it updates those associations to be with the corresponding, renewed Recipient Contexts in CTX_NEW.<a href="#section-7-5.1.1" class="pilcrow">¶</a></p>
+          <p id="section-7-5.1.1">The RS considers the associations that stored access tokens have with Recipient Contexts within CTX_OLD, and it updates those associations to be with the corresponding, renewed Recipient Contexts within CTX_NEW.<a href="#section-7-5.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-7-5.2">
           <p id="section-7-5.2.1">The client considers the associations that stored access tokens have with CTX_OLD, and it updates those associations to be with CTX_NEW.<a href="#section-7-5.2.1" class="pilcrow">¶</a></p>
@@ -2680,9 +2680,9 @@ The possible omission of the PoP evidence is based on the same criteria that are
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-guidelines-on-using-multipl" class="section-name selfRef">Guidelines on Using Multiple Profiles</a>
       </h2>
 <p id="section-8-1">When using the profile defined in this document, access tokens are to be bound to a Recipient Context within a Group OSCORE Security Context, which is used to protect communications between the client and the RS(s) in the targeted audience by using the security protocol Group OSCORE.<a href="#section-8-1" class="pilcrow">¶</a></p>
-<p id="section-8-2">After having obtained an access token T1 for this profile and uploaded it to the RS (RSs) pertaining to the targeted audience, the client might want to establish a separate, pairwise OSCORE association with that RS (with one RS among those RSs). In order to do that, the client can ask the AS for a different access token T2 intended for that RS (for one RS among those RSs), as per the OSCORE profile defined in <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>.<a href="#section-8-2" class="pilcrow">¶</a></p>
+<p id="section-8-2">After having obtained an access token T1 for this profile and uploaded it at the RS (RSs) pertaining to the targeted audience, the client might want to establish a separate, pairwise OSCORE association with that RS (with one RS among those RSs). In order to do that, the client can ask the AS for a different access token T2 intended for that RS (for one RS among those RSs), as per the OSCORE profile defined in <span>[<a href="#RFC9203" class="cite xref">RFC9203</a>]</span>.<a href="#section-8-2" class="pilcrow">¶</a></p>
 <p id="section-8-3">Since the ACE framework does not allow the client to negotiate with the AS the profile to use, the client has instead to choose the use of the OSCORE profile, and to explicitly indicate it to the AS when requesting T2.<a href="#section-8-3" class="pilcrow">¶</a></p>
-<p id="section-8-4">To this end, the client could indicate its wish for an access token aligned with the Group OSCORE profile or with the OSCORE profile, by specifying one of two different audiences in the 'audience' parameter of the access token request to the AS. Assuming a proper configuration of the access policies at the AS, this is still conducive to a consistent evaluation of what is specified in the 'scope' parameter of the access token request against the access policies at the AS.<a href="#section-8-4" class="pilcrow">¶</a></p>
+<p id="section-8-4">To this end, the client could indicate its wish for an access token aligned with the Group OSCORE profile or with the OSCORE profile, by specifying one of two different audiences in the 'audience' parameter of the access token request sent to the AS. Assuming a proper configuration of the access policies at the AS, this is still conducive to a consistent evaluation of what is specified in the 'scope' parameter of the access token request against the access policies at the AS.<a href="#section-8-4" class="pilcrow">¶</a></p>
 <p id="section-8-5">For example, an RS registered as "rs1" at the AS can be associated with two audiences:<a href="#section-8-5" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-8-6.1">
@@ -2702,7 +2702,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
           <p id="section-8-9.2.1">In the OSCORE profile, the PoP key is fundamentally an OSCORE Master Secret, which is specified within the OSCORE_Input_Material object of the 'cnf' claim of the access token (when CWTs are used).<a href="#section-8-9.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-8-10">The same approaches discussed above can be used in the case that the profile used for the access token T2 is instead the EDHOC and OSCORE profile defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>. In such a case, the same PoP key might be bound to both T1 and T2, i.e., if the client's public key is included both in the authentication credential that the client uses in the OSCORE group and in the authentication credential that the client uses as CRED_I (CRED_R) when running the EDHOC protocol in the forward (reverse) message flow (see <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A.2" class="relref">Appendix A.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).<a href="#section-8-10" class="pilcrow">¶</a></p>
+<p id="section-8-10">The same approaches discussed above can be used in the case that the profile used for the access token T2 is instead the LAKE and OSCORE profile defined in <span>[<a href="#I-D.ietf-ace-edhoc-oscore-profile" class="cite xref">I-D.ietf-ace-edhoc-oscore-profile</a>]</span>. In such a case, the same PoP key might be bound to both T1 and T2, i.e., if the client's public key is included both in the authentication credential that the client uses in the OSCORE group and in the authentication credential that the client uses as CRED_I (CRED_R) when running the Lightweight Authenticated Key Exchange (LAKE) protocol in the forward (reverse) message flow (see <span><a href="https://rfc-editor.org/rfc/rfc9528#appendix-A.2" class="relref">Appendix A.2</a> of [<a href="#RFC9528" class="cite xref">RFC9528</a>]</span>).<a href="#section-8-10" class="pilcrow">¶</a></p>
 <p id="section-8-11"><a href="#sec-multiple-pop-keys" class="auto internal xref">Section 4.6</a> provides considerations and recommendations on storing multiple access tokens per PoP key when using the Group OSCORE profile, also in parallel with alternative profiles.<a href="#section-8-11" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -2784,12 +2784,12 @@ The possible omission of the PoP evidence is based on the same criteria that are
       <h2 id="name-security-considerations">
 <a href="#section-10" class="section-number selfRef">10. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
-<p id="section-10-1">This document specifies a profile for the Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. Thus, the general security considerations from the ACE framework also apply to this profile.<a href="#section-10-1" class="pilcrow">¶</a></p>
-<p id="section-10-2">The proof-of-possession (PoP) key bound to an access token is always an asymmetric key, i.e., the public key included in the authentication credential that the client uses in the OSCORE group. This means that the same shared secret is never used as a PoP key with possible multiple RSs. Therefore, it is possible and safe for the AS to issue an access token for an audience that includes multiple RSs (i.e., a group-audience, see <span><a href="https://rfc-editor.org/rfc/rfc9200#section-6.9" class="relref">Section 6.9</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>).<a href="#section-10-2" class="pilcrow">¶</a></p>
+<p id="section-10-1">This document specifies a profile for the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. Thus, the security considerations from the ACE framework also apply to this profile.<a href="#section-10-1" class="pilcrow">¶</a></p>
+<p id="section-10-2">The PoP key bound to an access token is always an asymmetric key, i.e., the public key included in the authentication credential that the client uses in the OSCORE group. This means that the same shared secret is never used as a PoP key with possible multiple RSs. Therefore, it is possible and safe for the AS to issue an access token for an audience that includes multiple RSs (i.e., a group-audience, see <span><a href="https://rfc-editor.org/rfc/rfc9200#section-6.9" class="relref">Section 6.9</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>).<a href="#section-10-2" class="pilcrow">¶</a></p>
 <p id="section-10-3">In such a case, as per <span><a href="https://rfc-editor.org/rfc/rfc9200#section-6.1" class="relref">Section 6.1</a> of [<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>, the AS has to ensure the integrity protection of the access token by protecting it through an asymmetric signature. In addition, the used group-audience has to correctly identify all the RSs that are intended recipients of the access token and for which the single scope specified in the access token applies. As a particular case, the audience can refer to the OSCORE group as a whole, if the access token is intended for all the RSs in that group.<a href="#section-10-3" class="pilcrow">¶</a></p>
-<p id="section-10-4">Furthermore, this document inherits the general security considerations about Group OSCORE <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>, as to the specific use of Group OSCORE according to this profile.<a href="#section-10-4" class="pilcrow">¶</a></p>
+<p id="section-10-4">Furthermore, this document inherits the security considerations from Group OSCORE <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>, as to the specific use of Group OSCORE according to this profile.<a href="#section-10-4" class="pilcrow">¶</a></p>
 <p id="section-10-5">Group OSCORE is designed to secure point-to-point as well as point-to-multipoint communications, providing a secure binding between a single request and multiple corresponding responses. In particular, Group OSCORE fulfills the same security requirements of OSCORE.<a href="#section-10-5" class="pilcrow">¶</a></p>
-<p id="section-10-6">Group OSCORE ensures source authentication of messages both in group mode (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-7" class="relref">Section 7</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>) and in pairwise mode (see <span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28#section-8" class="relref">Section 8</a> of [<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span>).<a href="#section-10-6" class="pilcrow">¶</a></p>
+<p id="section-10-6">Group OSCORE ensures source authentication of messages both in group mode (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-7" class="relref">Section 7</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>) and in pairwise mode (see <span><a href="https://rfc-editor.org/rfc/rfc10021#section-8" class="relref">Section 8</a> of [<a href="#RFC10021" class="cite xref">RFC10021</a>]</span>).<a href="#section-10-6" class="pilcrow">¶</a></p>
 <p id="section-10-7">When protecting an outgoing message in group mode, the sender uses its private key to compute a digital signature that is embedded in the protected message. The group mode can be used to protect messages sent to multiple recipients (e.g., over IP multicast) or to a single recipient.<a href="#section-10-7" class="pilcrow">¶</a></p>
 <p id="section-10-8">When protecting an outgoing message in pairwise mode, the sender uses a pairwise symmetric key that is derived from the asymmetric keys of the two peers exchanging the message. The pairwise mode can be used to protect only messages intended for a single recipient.<a href="#section-10-8" class="pilcrow">¶</a></p>
 </section>
@@ -2799,8 +2799,8 @@ The possible omission of the PoP evidence is based on the same criteria that are
       <h2 id="name-privacy-considerations">
 <a href="#section-11" class="section-number selfRef">11. </a><a href="#name-privacy-considerations" class="section-name selfRef">Privacy Considerations</a>
       </h2>
-<p id="section-11-1">This document specifies a profile for the Authentication and Authorization for Constrained Environments (ACE) framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. Thus the general privacy considerations from the ACE framework also apply to this profile.<a href="#section-11-1" class="pilcrow">¶</a></p>
-<p id="section-11-2">As this profile uses Group OSCORE, the privacy considerations from <span>[<a href="#I-D.ietf-core-oscore-groupcomm" class="cite xref">I-D.ietf-core-oscore-groupcomm</a>]</span> apply to this document as well.<a href="#section-11-2" class="pilcrow">¶</a></p>
+<p id="section-11-1">This document specifies a profile for the ACE framework <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>. Thus the privacy considerations from the ACE framework also apply to this profile.<a href="#section-11-1" class="pilcrow">¶</a></p>
+<p id="section-11-2">As this profile uses Group OSCORE, the privacy considerations from <span>[<a href="#RFC10021" class="cite xref">RFC10021</a>]</span> apply to this document as well.<a href="#section-11-2" class="pilcrow">¶</a></p>
 <p id="section-11-3">An unprotected response to an unauthorized request may disclose information about the RS and/or its existing relationship with the client. It is advisable to include as little information as possible in an unencrypted response. However, since both the client and the RS share a Group OSCORE Security Context, unauthorized yet protected requests are followed by protected responses, which can thus include more detailed information.<a href="#section-11-3" class="pilcrow">¶</a></p>
 <p id="section-11-4">Although it may be encrypted, the access token is sent in the clear to the authz-info endpoint at the RS. Thus, if the client uses the same single access token from multiple locations with multiple resource servers, it can risk being tracked through the access token's value.<a href="#section-11-4" class="pilcrow">¶</a></p>
 <p id="section-11-5">Note that, even though communications are protected with Group OSCORE, some information might still leak, due to the observable size, source address, and destination address of exchanged messages.<a href="#section-11-5" class="pilcrow">¶</a></p>
@@ -2818,7 +2818,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
         <h3 id="name-ace-profiles-registry">
 <a href="#section-12.1" class="section-number selfRef">12.1. </a><a href="#name-ace-profiles-registry" class="section-name selfRef">ACE Profiles Registry</a>
         </h3>
-<p id="section-12.1-1">IANA is asked to add the following entry to the "ACE Profiles" registry <span>[<a href="#IANA.ACE.Profiles" class="cite xref">IANA.ACE.Profiles</a>]</span> within the "Authentication and Authorization for Constrained Environments (ACE)" registry group.<a href="#section-12.1-1" class="pilcrow">¶</a></p>
+<p id="section-12.1-1">IANA is asked to add the following entry to the "ACE Profiles" registry <span>[<a href="#ACE.Profiles" class="cite xref">ACE.Profiles</a>]</span> within the "Authentication and Authorization for Constrained Environments (ACE)" registry group.<a href="#section-12.1-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.1-2.1">
             <p id="section-12.1-2.1.1">Name: coap_group_oscore<a href="#section-12.1-2.1.1" class="pilcrow">¶</a></p>
@@ -2840,7 +2840,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
         <h3 id="name-oauth-parameters-registry">
 <a href="#section-12.2" class="section-number selfRef">12.2. </a><a href="#name-oauth-parameters-registry" class="section-name selfRef">OAuth Parameters Registry</a>
         </h3>
-<p id="section-12.2-1">IANA is asked to add the following entries to the "OAuth Parameters" registry <span>[<a href="#IANA.OAuth.Parameters" class="cite xref">IANA.OAuth.Parameters</a>]</span> within the "OAuth Parameters" registry group.<a href="#section-12.2-1" class="pilcrow">¶</a></p>
+<p id="section-12.2-1">IANA is asked to add the following entries to the "OAuth Parameters" registry <span>[<a href="#OAuth.Parameters" class="cite xref">OAuth.Parameters</a>]</span> within the "OAuth Parameters" registry group.<a href="#section-12.2-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.2-2.1">
             <p id="section-12.2-2.1.1">Name: context_id<a href="#section-12.2-2.1.1" class="pilcrow">¶</a></p>
@@ -2907,7 +2907,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
         <h3 id="name-oauth-parameters-cbor-mappi">
 <a href="#section-12.3" class="section-number selfRef">12.3. </a><a href="#name-oauth-parameters-cbor-mappi" class="section-name selfRef">OAuth Parameters CBOR Mappings Registry</a>
         </h3>
-<p id="section-12.3-1">IANA is asked to add the following entries to the "OAuth Parameters CBOR Mappings" registry <span>[<a href="#IANA.OAuth.Parameters.CBOR.Mappings" class="cite xref">IANA.OAuth.Parameters.CBOR.Mappings</a>]</span> within the "Authentication and Authorization for Constrained Environments (ACE)" registry group, following the procedure specified in <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-12.3-1" class="pilcrow">¶</a></p>
+<p id="section-12.3-1">IANA is asked to add the following entries to the "OAuth Parameters CBOR Mappings" registry <span>[<a href="#OAuth.Parameters.CBOR.Mappings" class="cite xref">OAuth.Parameters.CBOR.Mappings</a>]</span> within the "Authentication and Authorization for Constrained Environments (ACE)" registry group, following the procedure specified in <span>[<a href="#RFC9200" class="cite xref">RFC9200</a>]</span>.<a href="#section-12.3-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.3-2.1">
             <p id="section-12.3-2.1.1">Name: context_id<a href="#section-12.3-2.1.1" class="pilcrow">¶</a></p>
@@ -2986,7 +2986,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
         <h3 id="name-json-web-token-claims-regis">
 <a href="#section-12.4" class="section-number selfRef">12.4. </a><a href="#name-json-web-token-claims-regis" class="section-name selfRef">JSON Web Token Claims Registry</a>
         </h3>
-<p id="section-12.4-1">IANA is asked to add the following entries to the "JSON Web Token Claims" registry <span>[<a href="#IANA.JSON.Web.Token.Claims" class="cite xref">IANA.JSON.Web.Token.Claims</a>]</span> within the "JSON Web Token (JWT)" registry group, following the procedure specified in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<a href="#section-12.4-1" class="pilcrow">¶</a></p>
+<p id="section-12.4-1">IANA is asked to add the following entries to the "JSON Web Token Claims" registry <span>[<a href="#JSON.Web.Token.Claims" class="cite xref">JSON.Web.Token.Claims</a>]</span> within the "JSON Web Token (JWT)" registry group, following the procedure specified in <span>[<a href="#RFC7519" class="cite xref">RFC7519</a>]</span>.<a href="#section-12.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.4-2.1">
             <p id="section-12.4-2.1.1">Claim Name: context_id<a href="#section-12.4-2.1.1" class="pilcrow">¶</a></p>
@@ -3023,7 +3023,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
         <h3 id="name-cbor-web-token-cwt-claims-r">
 <a href="#section-12.5" class="section-number selfRef">12.5. </a><a href="#name-cbor-web-token-cwt-claims-r" class="section-name selfRef">CBOR Web Token (CWT) Claims Registry</a>
         </h3>
-<p id="section-12.5-1">IANA is asked to add the following entries to the "CBOR Web Token (CWT) Claims" registry <span>[<a href="#IANA.CWT.Claims" class="cite xref">IANA.CWT.Claims</a>]</span> within the "CBOR Web Token (CWT) Claims" registry group, following the procedure specified in <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.<a href="#section-12.5-1" class="pilcrow">¶</a></p>
+<p id="section-12.5-1">IANA is asked to add the following entries to the "CBOR Web Token (CWT) Claims" registry <span>[<a href="#CWT.Claims" class="cite xref">CWT.Claims</a>]</span> within the "CBOR Web Token (CWT) Claims" registry group, following the procedure specified in <span>[<a href="#RFC8392" class="cite xref">RFC8392</a>]</span>.<a href="#section-12.5-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.5-2.1">
             <p id="section-12.5-2.1.1">Claim Name: context_id<a href="#section-12.5-2.1.1" class="pilcrow">¶</a></p>
@@ -3078,7 +3078,7 @@ The possible omission of the PoP evidence is based on the same criteria that are
         <h3 id="name-tls-exporter-label-registry">
 <a href="#section-12.6" class="section-number selfRef">12.6. </a><a href="#name-tls-exporter-label-registry" class="section-name selfRef">TLS Exporter Label Registry</a>
         </h3>
-<p id="section-12.6-1">IANA is asked to register the following entry in the "TLS Exporter Labels" registry <span>[<a href="#IANA.TLS.Exporter.Labels" class="cite xref">IANA.TLS.Exporter.Labels</a>]</span> within the "Transport Layer Security (TLS) Parameters" registry group, which is defined in <span><a href="https://rfc-editor.org/rfc/rfc5705#section-6" class="relref">Section 6</a> of [<a href="#RFC5705" class="cite xref">RFC5705</a>]</span> and updated in <span><a href="https://rfc-editor.org/rfc/rfc8447#section-12" class="relref">Section 12</a> of [<a href="#RFC8447" class="cite xref">RFC8447</a>]</span>.<a href="#section-12.6-1" class="pilcrow">¶</a></p>
+<p id="section-12.6-1">IANA is asked to register the following entry in the "TLS Exporter Labels" registry <span>[<a href="#TLS.Exporter.Labels" class="cite xref">TLS.Exporter.Labels</a>]</span> within the "Transport Layer Security (TLS) Parameters" registry group, which is defined in <span><a href="https://rfc-editor.org/rfc/rfc5705#section-6" class="relref">Section 6</a> of [<a href="#RFC5705" class="cite xref">RFC5705</a>]</span> and updated in <span><a href="https://rfc-editor.org/rfc/rfc8447#section-12" class="relref">Section 12</a> of [<a href="#RFC8447" class="cite xref">RFC8447</a>]</span>.<a href="#section-12.6-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-12.6-2.1">
             <p id="section-12.6-2.1.1">Value: EXPORTER-ACE-PoP-Input-Client-AS<a href="#section-12.6-2.1.1" class="pilcrow">¶</a></p>
@@ -3108,49 +3108,37 @@ The possible omission of the PoP evidence is based on the same criteria that are
 <a href="#section-13.1" class="section-number selfRef">13.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="ACE.Profiles">[ACE.Profiles]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"ACE Profiles"</span>, <span>&lt;<a href="https://www.iana.org/assignments/ace/ace.xhtml#ace-profiles">https://www.iana.org/assignments/ace/ace.xhtml#ace-profiles</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="CWT.Claims">[CWT.Claims]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"CBOR Web Token (CWT) Claims"</span>, <span>&lt;<a href="https://www.iana.org/assignments/cwt/cwt.xhtml#claims-registry">https://www.iana.org/assignments/cwt/cwt.xhtml#claims-registry</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="I-D.ietf-ace-key-groupcomm-oscore">[I-D.ietf-ace-key-groupcomm-oscore]</dt>
         <dd>
 <span class="refAuthor">Tiloca, M.</span> and <span class="refAuthor">F. Palombini</span>, <span class="refTitle">"Key Management for Group Object Security for Constrained RESTful Environments (Group OSCORE) Using Authentication and Authorization for Constrained Environments (ACE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-key-groupcomm-oscore-21</span>, <time datetime="2026-03-14" class="refDate">14 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21">https://datatracker.ietf.org/doc/html/draft-ietf-ace-key-groupcomm-oscore-21</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-ace-workflow-and-params">[I-D.ietf-ace-workflow-and-params]</dt>
         <dd>
-<span class="refAuthor">Tiloca, M.</span> and <span class="refAuthor">G. Selander</span>, <span class="refTitle">"Short Distribution Chain (SDC) Workflow and New OAuth Parameters for the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-workflow-and-params-07</span>, <time datetime="2026-03-02" class="refDate">2 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-07">https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-07</a>&gt;</span>. </dd>
+<span class="refAuthor">Tiloca, M.</span> and <span class="refAuthor">G. Selander</span>, <span class="refTitle">"Short Distribution Chain (SDC) Workflow and New OAuth Parameters for the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-workflow-and-params-09</span>, <time datetime="2026-11-02" class="refDate">2 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-09">https://datatracker.ietf.org/doc/html/draft-ietf-ace-workflow-and-params-09</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="I-D.ietf-core-groupcomm-bis">[I-D.ietf-core-groupcomm-bis]</dt>
-        <dd>
-<span class="refAuthor">Dijk, E.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Group Communication for the Constrained Application Protocol (CoAP)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-groupcomm-bis-18</span>, <time datetime="2026-02-10" class="refDate">10 February 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-groupcomm-bis-18">https://datatracker.ietf.org/doc/html/draft-ietf-core-groupcomm-bis-18</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="I-D.ietf-core-oscore-groupcomm">[I-D.ietf-core-oscore-groupcomm]</dt>
-        <dd>
-<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Mattsson, J. P.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Group Object Security for Constrained RESTful Environments (Group OSCORE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-core-oscore-groupcomm-28</span>, <time datetime="2025-12-23" class="refDate">23 December 2025</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28">https://datatracker.ietf.org/doc/html/draft-ietf-core-oscore-groupcomm-28</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.ACE.Profiles">[IANA.ACE.Profiles]</dt>
-        <dd>
-<span class="refAuthor">IANA</span>, <span class="refTitle">"ACE Profiles"</span>, <span>&lt;<a href="https://www.iana.org/assignments/ace/ace.xhtml#ace-profiles">https://www.iana.org/assignments/ace/ace.xhtml#ace-profiles</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.CWT.Claims">[IANA.CWT.Claims]</dt>
-        <dd>
-<span class="refAuthor">IANA</span>, <span class="refTitle">"CBOR Web Token (CWT) Claims"</span>, <span>&lt;<a href="https://www.iana.org/assignments/cwt/cwt.xhtml#claims-registry">https://www.iana.org/assignments/cwt/cwt.xhtml#claims-registry</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.JSON.Web.Token.Claims">[IANA.JSON.Web.Token.Claims]</dt>
+<dt id="JSON.Web.Token.Claims">[JSON.Web.Token.Claims]</dt>
         <dd>
 <span class="refAuthor">IANA</span>, <span class="refTitle">"JSON Web Token Claims"</span>, <span>&lt;<a href="https://www.iana.org/assignments/jwt/jwt.xhtml#claims">https://www.iana.org/assignments/jwt/jwt.xhtml#claims</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.OAuth.Parameters">[IANA.OAuth.Parameters]</dt>
-        <dd>
-<span class="refAuthor">IANA</span>, <span class="refTitle">"OAuth Parameters"</span>, <span>&lt;<a href="https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#parameters">https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#parameters</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.OAuth.Parameters.CBOR.Mappings">[IANA.OAuth.Parameters.CBOR.Mappings]</dt>
-        <dd>
-<span class="refAuthor">IANA</span>, <span class="refTitle">"OAuth Parameters CBOR Mappings"</span>, <span>&lt;<a href="https://www.iana.org/assignments/ace/ace.xhtml#oauth-parameters-cbor-mappings">https://www.iana.org/assignments/ace/ace.xhtml#oauth-parameters-cbor-mappings</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="IANA.TLS.Exporter.Labels">[IANA.TLS.Exporter.Labels]</dt>
-        <dd>
-<span class="refAuthor">IANA</span>, <span class="refTitle">"TLS Exporter Labels"</span>, <span>&lt;<a href="https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#exporter-labels">https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#exporter-labels</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="NIST-800-56A">[NIST-800-56A]</dt>
         <dd>
 <span class="refAuthor">Barker, E.</span>, <span class="refAuthor">Chen, L.</span>, <span class="refAuthor">Roginsky, A.</span>, <span class="refAuthor">Vassilev, A.</span>, and <span class="refAuthor">R. Davis</span>, <span class="refTitle">"Recommendation for Pair-Wise Key-Establishment Schemes Using Discrete Logarithm Cryptography - NIST Special Publication 800-56A, Revision 3"</span>, <time datetime="2018-04" class="refDate">April 2018</time>, <span>&lt;<a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf">https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-56Ar3.pdf</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OAuth.Parameters">[OAuth.Parameters]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"OAuth Parameters"</span>, <span>&lt;<a href="https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#parameters">https://www.iana.org/assignments/oauth-parameters/oauth-parameters.xhtml#parameters</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OAuth.Parameters.CBOR.Mappings">[OAuth.Parameters.CBOR.Mappings]</dt>
+        <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"OAuth Parameters CBOR Mappings"</span>, <span>&lt;<a href="https://www.iana.org/assignments/ace/ace.xhtml#oauth-parameters-cbor-mappings">https://www.iana.org/assignments/ace/ace.xhtml#oauth-parameters-cbor-mappings</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -3233,8 +3221,24 @@ The possible omission of the PoP evidence is based on the same criteria that are
 <span class="refAuthor">Seitz, L.</span>, <span class="refTitle">"Additional OAuth Parameters for Authentication and Authorization for Constrained Environments (ACE)"</span>, <span class="seriesInfo">RFC 9201</span>, <span class="seriesInfo">DOI 10.17487/RFC9201</span>, <time datetime="2022-08" class="refDate">August 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9201">https://www.rfc-editor.org/rfc/rfc9201</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9203">[RFC9203]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Seitz, L.</span>, <span class="refAuthor">Selander, G.</span>, and <span class="refAuthor">M. Gunnarsson</span>, <span class="refTitle">"The Object Security for Constrained RESTful Environments (OSCORE) Profile of the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="seriesInfo">RFC 9203</span>, <span class="seriesInfo">DOI 10.17487/RFC9203</span>, <time datetime="2022-08" class="refDate">August 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9203">https://www.rfc-editor.org/rfc/rfc9203</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9846">[RFC9846]</dt>
+        <dd>
+<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 9846</span>, <span class="seriesInfo">DOI 10.17487/RFC9846</span>, <time datetime="2026-07" class="refDate">July 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9846">https://www.rfc-editor.org/rfc/rfc9846</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10020">[RFC10020]</dt>
+        <dd>
+<span class="refAuthor">Dijk, E.</span> and <span class="refAuthor">M. Tiloca</span>, <span class="refTitle">"Group Communication for the Constrained Application Protocol (CoAP)"</span>, <span class="seriesInfo">RFC 10020</span>, <span class="seriesInfo">DOI 10.17487/RFC10020</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10020">https://www.rfc-editor.org/rfc/rfc10020</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC10021">[RFC10021]</dt>
+        <dd>
+<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Palombini, F.</span>, <span class="refAuthor">Preuß Mattsson, J.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Group Object Security for Constrained RESTful Environments (Group OSCORE)"</span>, <span class="seriesInfo">RFC 10021</span>, <span class="seriesInfo">DOI 10.17487/RFC10021</span>, <time datetime="2026-11" class="refDate">November 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10021">https://www.rfc-editor.org/rfc/rfc10021</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="TLS.Exporter.Labels">[TLS.Exporter.Labels]</dt>
+      <dd>
+<span class="refAuthor">IANA</span>, <span class="refTitle">"TLS Exporter Labels"</span>, <span>&lt;<a href="https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#exporter-labels">https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#exporter-labels</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
@@ -3247,15 +3251,15 @@ The possible omission of the PoP evidence is based on the same criteria that are
 <dl class="references">
 <dt id="I-D.ietf-ace-edhoc-oscore-profile">[I-D.ietf-ace-edhoc-oscore-profile]</dt>
         <dd>
-<span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Tiloca, M.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Ephemeral Diffie-Hellman Over COSE (EDHOC) and Object Security for Constrained Environments (OSCORE) Profile for Authentication and Authorization for Constrained Environments (ACE)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-edhoc-oscore-profile-10</span>, <time datetime="2026-03-01" class="refDate">1 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-10">https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-10</a>&gt;</span>. </dd>
+<span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Tiloca, M.</span>, and <span class="refAuthor">R. Höglund</span>, <span class="refTitle">"Lightweight Authenticated Key Exchange (LAKE) and Object Security for Constrained RESTful Environments (OSCORE) Profile of the Authentication and Authorization for Constrained Environments (ACE) Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-ace-edhoc-oscore-profile-12</span>, <time datetime="2026-10-22" class="refDate">22 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-12">https://datatracker.ietf.org/doc/html/draft-ietf-ace-edhoc-oscore-profile-12</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ietf-cose-cbor-encoded-cert">[I-D.ietf-cose-cbor-encoded-cert]</dt>
         <dd>
-<span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Raza, S.</span>, <span class="refAuthor">Höglund, J.</span>, <span class="refAuthor">Furuhed, M.</span>, and <span class="refAuthor">L. Liao</span>, <span class="refTitle">"CBOR Encoded X.509 Certificates (C509 Certificates)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cose-cbor-encoded-cert-19</span>, <time datetime="2026-05-11" class="refDate">11 May 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-19">https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-19</a>&gt;</span>. </dd>
+<span class="refAuthor">Mattsson, J. P.</span>, <span class="refAuthor">Selander, G.</span>, <span class="refAuthor">Raza, S.</span>, <span class="refAuthor">Höglund, J.</span>, <span class="refAuthor">Furuhed, M.</span>, and <span class="refAuthor">L. Liao</span>, <span class="refTitle">"CBOR Encoded X.509 Certificates (C509 Certificates)"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-cose-cbor-encoded-cert-21</span>, <time datetime="2026-09-24" class="refDate">24 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-21">https://datatracker.ietf.org/doc/html/draft-ietf-cose-cbor-encoded-cert-21</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.tiloca-core-oscore-discovery">[I-D.tiloca-core-oscore-discovery]</dt>
         <dd>
-<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Amsüss, C.</span>, and <span class="refAuthor">P. Van der Stok</span>, <span class="refTitle">"Discovery of OSCORE Groups with the CoRE Resource Directory"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-tiloca-core-oscore-discovery-19</span>, <time datetime="2026-03-02" class="refDate">2 March 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-tiloca-core-oscore-discovery-19">https://datatracker.ietf.org/doc/html/draft-tiloca-core-oscore-discovery-19</a>&gt;</span>. </dd>
+<span class="refAuthor">Tiloca, M.</span>, <span class="refAuthor">Amsüss, C.</span>, and <span class="refAuthor">P. Van der Stok</span>, <span class="refTitle">"Discovery of OSCORE Groups with the CoRE Resource Directory"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-tiloca-core-oscore-discovery-20</span>, <time datetime="2026-09-02" class="refDate">2 September 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-tiloca-core-oscore-discovery-20">https://datatracker.ietf.org/doc/html/draft-tiloca-core-oscore-discovery-20</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="NIST-800-207">[NIST-800-207]</dt>
         <dd>
@@ -3264,10 +3268,6 @@ The possible omission of the PoP evidence is based on the same criteria that are
 <dt id="RFC5280">[RFC5280]</dt>
         <dd>
 <span class="refAuthor">Cooper, D.</span>, <span class="refAuthor">Santesson, S.</span>, <span class="refAuthor">Farrell, S.</span>, <span class="refAuthor">Boeyen, S.</span>, <span class="refAuthor">Housley, R.</span>, and <span class="refAuthor">W. Polk</span>, <span class="refTitle">"Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"</span>, <span class="seriesInfo">RFC 5280</span>, <span class="seriesInfo">DOI 10.17487/RFC5280</span>, <time datetime="2008-05" class="refDate">May 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5280">https://www.rfc-editor.org/rfc/rfc5280</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC8446">[RFC8446]</dt>
-        <dd>
-<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 8446</span>, <span class="seriesInfo">DOI 10.17487/RFC8446</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8446">https://www.rfc-editor.org/rfc/rfc8446</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9147">[RFC9147]</dt>
         <dd>
@@ -3377,223 +3377,238 @@ kccs = 11
 <a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-document-updates" class="section-name selfRef">Document Updates</a>
       </h2>
 <p id="appendix-C-1">This section is to be removed before publishing as an RFC.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
-<div id="sec-06-07">
+<div id="sec-07-08">
 <section id="appendix-C.1">
-        <h3 id="name-version-06-to-07">
-<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-version-06-to-07" class="section-name selfRef">Version -06 to -07</a>
+        <h3 id="name-version-07-to-08">
+<a href="#appendix-C.1" class="section-number selfRef">C.1. </a><a href="#name-version-07-to-08" class="section-name selfRef">Version -07 to -08</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="appendix-C.1-1.1">
-            <p id="appendix-C.1-1.1.1">It is <span class="bcp14">RECOMMENDED</span> to use the OSCORE Group Manager defined in draft-ietf-ace-key-groupcomm-oscore.<a href="#appendix-C.1-1.1.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.1-1.1.1">Updated references.<a href="#appendix-C.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="appendix-C.1-1.2">
-            <p id="appendix-C.1-1.2.1">Major simplification in associating the access token with other information.<a href="#appendix-C.1-1.2.1" class="pilcrow">¶</a></p>
+            <p id="appendix-C.1-1.2.1">Editorial fixes and improvements.<a href="#appendix-C.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.1-1.3">
-            <p id="appendix-C.1-1.3.1">Defined dynamic update of access rights through token series.<a href="#appendix-C.1-1.3.1" class="pilcrow">¶</a></p>
-</li>
-          <li class="normal" id="appendix-C.1-1.4">
-            <p id="appendix-C.1-1.4.1">Clarifications:<a href="#appendix-C.1-1.4.1" class="pilcrow">¶</a></p>
+        </ul>
+</section>
+</div>
+<div id="sec-06-07">
+<section id="appendix-C.2">
+        <h3 id="name-version-06-to-07">
+<a href="#appendix-C.2" class="section-number selfRef">C.2. </a><a href="#name-version-06-to-07" class="section-name selfRef">Version -06 to -07</a>
+        </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.1-1.4.2.1">
-                <p id="appendix-C.1-1.4.2.1.1">Processing of the access token at the RS.<a href="#appendix-C.1-1.4.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.2-1.1">
+            <p id="appendix-C.2-1.1.1">It is <span class="bcp14">RECOMMENDED</span> to use the OSCORE Group Manager defined in draft-ietf-ace-key-groupcomm-oscore.<a href="#appendix-C.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-C.1-1.4.2.2">
-                <p id="appendix-C.1-1.4.2.2.1">The RS binds the access token to a specific Recipient Context.<a href="#appendix-C.1-1.4.2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.2-1.2">
+            <p id="appendix-C.2-1.2.1">Major simplification in associating the access token with other information.<a href="#appendix-C.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-C.1-1.4.2.3">
-                <p id="appendix-C.1-1.4.2.3.1">Achieving proof of possession.<a href="#appendix-C.1-1.4.2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.2-1.3">
+            <p id="appendix-C.2-1.3.1">Defined dynamic update of access rights through token series.<a href="#appendix-C.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-C.1-1.4.2.4">
-                <p id="appendix-C.1-1.4.2.4.1">Details on proof of group membership.<a href="#appendix-C.1-1.4.2.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.2-1.4">
+            <p id="appendix-C.2-1.4.1">Clarifications:<a href="#appendix-C.2-1.4.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="appendix-C.2-1.4.2.1">
+                <p id="appendix-C.2-1.4.2.1.1">Processing of the access token at the RS.<a href="#appendix-C.2-1.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-C.1-1.4.2.5">
-                <p id="appendix-C.1-1.4.2.5.1">Timing and consistency of group joining.<a href="#appendix-C.1-1.4.2.5.1" class="pilcrow">¶</a></p>
+              <li class="normal" id="appendix-C.2-1.4.2.2">
+                <p id="appendix-C.2-1.4.2.2.1">The RS binds the access token to a specific Recipient Context.<a href="#appendix-C.2-1.4.2.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="appendix-C.1-1.4.2.6">
-                <p id="appendix-C.1-1.4.2.6.1">Latest group joining for the RS.<a href="#appendix-C.1-1.4.2.6.1" class="pilcrow">¶</a></p>
+              <li class="normal" id="appendix-C.2-1.4.2.3">
+                <p id="appendix-C.2-1.4.2.3.1">Achieving proof of possession.<a href="#appendix-C.2-1.4.2.3.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-C.2-1.4.2.4">
+                <p id="appendix-C.2-1.4.2.4.1">Details on proof of group membership.<a href="#appendix-C.2-1.4.2.4.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-C.2-1.4.2.5">
+                <p id="appendix-C.2-1.4.2.5.1">Timing and consistency of group joining.<a href="#appendix-C.2-1.4.2.5.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="appendix-C.2-1.4.2.6">
+                <p id="appendix-C.2-1.4.2.6.1">Latest group joining for the RS.<a href="#appendix-C.2-1.4.2.6.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
 </li>
-          <li class="normal" id="appendix-C.1-1.5">
-            <p id="appendix-C.1-1.5.1">Moved overview text about enforced access control to the appropriate subsection.<a href="#appendix-C.1-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.2-1.5">
+            <p id="appendix-C.2-1.5.1">Moved overview text about enforced access control to the appropriate subsection.<a href="#appendix-C.2-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.1-1.6">
-            <p id="appendix-C.1-1.6.1">Added references to IANA registries.<a href="#appendix-C.1-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.2-1.6">
+            <p id="appendix-C.2-1.6.1">Added references to IANA registries.<a href="#appendix-C.2-1.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.1-1.7">
-            <p id="appendix-C.1-1.7.1">Editorial improvements.<a href="#appendix-C.1-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.2-1.7">
+            <p id="appendix-C.2-1.7.1">Editorial improvements.<a href="#appendix-C.2-1.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-05-06">
-<section id="appendix-C.2">
+<section id="appendix-C.3">
         <h3 id="name-version-05-to-06">
-<a href="#appendix-C.2" class="section-number selfRef">C.2. </a><a href="#name-version-05-to-06" class="section-name selfRef">Version -05 to -06</a>
+<a href="#appendix-C.3" class="section-number selfRef">C.3. </a><a href="#name-version-05-to-06" class="section-name selfRef">Version -05 to -06</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.2-1.1">
-            <p id="appendix-C.2-1.1.1">Replaced "GID" with "Gid".<a href="#appendix-C.2-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.3-1.1">
+            <p id="appendix-C.3-1.1.1">Replaced "GID" with "Gid".<a href="#appendix-C.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.2-1.2">
-            <p id="appendix-C.2-1.2.1">Mentioned revised semantics of the 'ace_profile' parameter.<a href="#appendix-C.2-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.3-1.2">
+            <p id="appendix-C.3-1.2.1">Mentioned revised semantics of the 'ace_profile' parameter.<a href="#appendix-C.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.2-1.3">
-            <p id="appendix-C.2-1.3.1">Added registrations to the "JSON Web Token Claims" IANA registry.<a href="#appendix-C.2-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.3-1.3">
+            <p id="appendix-C.3-1.3.1">Added registrations to the "JSON Web Token Claims" IANA registry.<a href="#appendix-C.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.2-1.4">
-            <p id="appendix-C.2-1.4.1">Minor clarifications and editorial improvements.<a href="#appendix-C.2-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.3-1.4">
+            <p id="appendix-C.3-1.4.1">Minor clarifications and editorial improvements.<a href="#appendix-C.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-04-05">
-<section id="appendix-C.3">
+<section id="appendix-C.4">
         <h3 id="name-version-04-to-05">
-<a href="#appendix-C.3" class="section-number selfRef">C.3. </a><a href="#name-version-04-to-05" class="section-name selfRef">Version -04 to -05</a>
+<a href="#appendix-C.4" class="section-number selfRef">C.4. </a><a href="#name-version-04-to-05" class="section-name selfRef">Version -04 to -05</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.3-1.1">
-            <p id="appendix-C.3-1.1.1">Consistent mentioning of the optional presence of the PoP evidence in the access token request.<a href="#appendix-C.3-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.4-1.1">
+            <p id="appendix-C.4-1.1.1">Consistent mentioning of the optional presence of the PoP evidence in the access token request.<a href="#appendix-C.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.2">
-            <p id="appendix-C.3-1.2.1">Guidelines on updating the quartet (GID, SaltInput, AuthCred, AuthCredGM) at the RS when a client obtains a new Sender ID.<a href="#appendix-C.3-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.2">
+            <p id="appendix-C.4-1.2.1">Guidelines on updating the quartet (GID, SaltInput, AuthCred, AuthCredGM) at the RS when a client obtains a new Sender ID.<a href="#appendix-C.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.3-1.3">
-            <p id="appendix-C.3-1.3.1">Clarifications and editorial improvements.<a href="#appendix-C.3-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.4-1.3">
+            <p id="appendix-C.4-1.3.1">Clarifications and editorial improvements.<a href="#appendix-C.4-1.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-03-04">
-<section id="appendix-C.4">
+<section id="appendix-C.5">
         <h3 id="name-version-03-to-04">
-<a href="#appendix-C.4" class="section-number selfRef">C.4. </a><a href="#name-version-03-to-04" class="section-name selfRef">Version -03 to -04</a>
+<a href="#appendix-C.5" class="section-number selfRef">C.5. </a><a href="#name-version-03-to-04" class="section-name selfRef">Version -03 to -04</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.4-1.1">
-            <p id="appendix-C.4-1.1.1">Required that 'cnf' in the access token includes exactly what C uploaded to the Group Manager.<a href="#appendix-C.4-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.5-1.1">
+            <p id="appendix-C.5-1.1.1">Required that 'cnf' in the access token includes exactly what C uploaded to the Group Manager.<a href="#appendix-C.5-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.2">
-            <p id="appendix-C.4-1.2.1">Made the PoP evidence in the access token request optional.<a href="#appendix-C.4-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.2">
+            <p id="appendix-C.5-1.2.1">Made the PoP evidence in the access token request optional.<a href="#appendix-C.5-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.3">
-            <p id="appendix-C.4-1.3.1">Better example value for audience, when indicating the profile to use.<a href="#appendix-C.4-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.3">
+            <p id="appendix-C.5-1.3.1">Better example value for audience, when indicating the profile to use.<a href="#appendix-C.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.4">
-            <p id="appendix-C.4-1.4.1">Placeholder: possible use of the 'ace_profile' parameter with extended semantics, for C to select the right profile.<a href="#appendix-C.4-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.4">
+            <p id="appendix-C.5-1.4.1">Placeholder: possible use of the 'ace_profile' parameter with extended semantics, for C to select the right profile.<a href="#appendix-C.5-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.5">
-            <p id="appendix-C.4-1.5.1">Suggested value ranges for codepoints to register.<a href="#appendix-C.4-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.5">
+            <p id="appendix-C.5-1.5.1">Suggested value ranges for codepoints to register.<a href="#appendix-C.5-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.6">
-            <p id="appendix-C.4-1.6.1">Aligned CBOR abbreviations to those used in other documents.<a href="#appendix-C.4-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.6">
+            <p id="appendix-C.5-1.6.1">Aligned CBOR abbreviations to those used in other documents.<a href="#appendix-C.5-1.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.4-1.7">
-            <p id="appendix-C.4-1.7.1">Editorial fixes and improvements.<a href="#appendix-C.4-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.5-1.7">
+            <p id="appendix-C.5-1.7.1">Editorial fixes and improvements.<a href="#appendix-C.5-1.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-02-03">
-<section id="appendix-C.5">
+<section id="appendix-C.6">
         <h3 id="name-version-02-to-03">
-<a href="#appendix-C.5" class="section-number selfRef">C.5. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
+<a href="#appendix-C.6" class="section-number selfRef">C.6. </a><a href="#name-version-02-to-03" class="section-name selfRef">Version -02 to -03</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.5-1.1">
-            <p id="appendix-C.5-1.1.1">Lowercase "client", "resource server", "authorization server", and "access token".<a href="#appendix-C.5-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.6-1.1">
+            <p id="appendix-C.6-1.1.1">Lowercase "client", "resource server", "authorization server", and "access token".<a href="#appendix-C.6-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.2">
-            <p id="appendix-C.5-1.2.1">Consistent update of section numbers for external references.<a href="#appendix-C.5-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.2">
+            <p id="appendix-C.6-1.2.1">Consistent update of section numbers for external references.<a href="#appendix-C.6-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.3">
-            <p id="appendix-C.5-1.3.1">Mentioned that this profile can also use the ACE alternative workflow.<a href="#appendix-C.5-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.3">
+            <p id="appendix-C.6-1.3.1">Mentioned that this profile can also use the ACE alternative workflow.<a href="#appendix-C.6-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.4">
-            <p id="appendix-C.5-1.4.1">Clarified that the client may ask for a new access token after the old one becomes invalid.<a href="#appendix-C.5-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.4">
+            <p id="appendix-C.6-1.4.1">Clarified that the client may ask for a new access token after the old one becomes invalid.<a href="#appendix-C.6-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.5">
-            <p id="appendix-C.5-1.5.1">Enforced uniqueness pre-requirements on the client's group membership before requesting an access token.<a href="#appendix-C.5-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.5">
+            <p id="appendix-C.6-1.5.1">Enforced uniqueness pre-requirements on the client's group membership before requesting an access token.<a href="#appendix-C.6-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.6">
-            <p id="appendix-C.5-1.6.1">Added checks on uniqueness of clients' group membership at the RS.<a href="#appendix-C.5-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.6">
+            <p id="appendix-C.6-1.6.1">Added checks on uniqueness of clients' group membership at the RS.<a href="#appendix-C.6-1.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.7">
-            <p id="appendix-C.5-1.7.1">Clarified the process of access right verification.<a href="#appendix-C.5-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.7">
+            <p id="appendix-C.6-1.7.1">Clarified the process of access right verification.<a href="#appendix-C.6-1.7.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.8">
-            <p id="appendix-C.5-1.8.1">Added fine-grained recommendations on storing multiple access tokens bound to the same PoP key.<a href="#appendix-C.5-1.8.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.8">
+            <p id="appendix-C.6-1.8.1">Added fine-grained recommendations on storing multiple access tokens bound to the same PoP key.<a href="#appendix-C.6-1.8.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.9">
-            <p id="appendix-C.5-1.9.1">Added guidelines on using multiple profiles.<a href="#appendix-C.5-1.9.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.9">
+            <p id="appendix-C.6-1.9.1">Added guidelines on using multiple profiles.<a href="#appendix-C.6-1.9.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.10">
-            <p id="appendix-C.5-1.10.1">Fixes in the IANA considerations.<a href="#appendix-C.5-1.10.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.10">
+            <p id="appendix-C.6-1.10.1">Fixes in the IANA considerations.<a href="#appendix-C.6-1.10.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.5-1.11">
-            <p id="appendix-C.5-1.11.1">Editorial fixes and improvements.<a href="#appendix-C.5-1.11.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.6-1.11">
+            <p id="appendix-C.6-1.11.1">Editorial fixes and improvements.<a href="#appendix-C.6-1.11.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-01-02">
-<section id="appendix-C.6">
+<section id="appendix-C.7">
         <h3 id="name-version-01-to-02">
-<a href="#appendix-C.6" class="section-number selfRef">C.6. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
+<a href="#appendix-C.7" class="section-number selfRef">C.7. </a><a href="#name-version-01-to-02" class="section-name selfRef">Version -01 to -02</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.6-1.1">
-            <p id="appendix-C.6-1.1.1">CBOR diagnostic notation uses placeholders from a CDDL model.<a href="#appendix-C.6-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.7-1.1">
+            <p id="appendix-C.7-1.1.1">CBOR diagnostic notation uses placeholders from a CDDL model.<a href="#appendix-C.7-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.6-1.2">
-            <p id="appendix-C.6-1.2.1">Renamed the claim 'contextId_input' to 'context_id'.<a href="#appendix-C.6-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.7-1.2">
+            <p id="appendix-C.7-1.2.1">Renamed the claim 'contextId_input' to 'context_id'.<a href="#appendix-C.7-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.6-1.3">
-            <p id="appendix-C.6-1.3.1">Revised examples.<a href="#appendix-C.6-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.7-1.3">
+            <p id="appendix-C.7-1.3.1">Revised examples.<a href="#appendix-C.7-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.6-1.4">
-            <p id="appendix-C.6-1.4.1">Placeholders and early direction for dynamic update of access rights.<a href="#appendix-C.6-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.7-1.4">
+            <p id="appendix-C.7-1.4.1">Placeholders and early direction for dynamic update of access rights.<a href="#appendix-C.7-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.6-1.5">
-            <p id="appendix-C.6-1.5.1">Added text on storing multiple access tokens per PoP key on the RS.<a href="#appendix-C.6-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.7-1.5">
+            <p id="appendix-C.7-1.5.1">Added text on storing multiple access tokens per PoP key on the RS.<a href="#appendix-C.7-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.6-1.6">
-            <p id="appendix-C.6-1.6.1">Fixes in the IANA considerations.<a href="#appendix-C.6-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.7-1.6">
+            <p id="appendix-C.7-1.6.1">Fixes in the IANA considerations.<a href="#appendix-C.7-1.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.6-1.7">
-            <p id="appendix-C.6-1.7.1">Editorial fixes and improvements.<a href="#appendix-C.6-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.7-1.7">
+            <p id="appendix-C.7-1.7.1">Editorial fixes and improvements.<a href="#appendix-C.7-1.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="sec-00-01">
-<section id="appendix-C.7">
+<section id="appendix-C.8">
         <h3 id="name-version-00-to-01">
-<a href="#appendix-C.7" class="section-number selfRef">C.7. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
+<a href="#appendix-C.8" class="section-number selfRef">C.8. </a><a href="#name-version-00-to-01" class="section-name selfRef">Version -00 to -01</a>
         </h3>
 <ul class="normal">
-<li class="normal" id="appendix-C.7-1.1">
-            <p id="appendix-C.7-1.1.1">Deleting an access token does not delete the Group OSCORE Security Context.<a href="#appendix-C.7-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C.8-1.1">
+            <p id="appendix-C.8-1.1.1">Deleting an access token does not delete the Group OSCORE Security Context.<a href="#appendix-C.8-1.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.7-1.2">
-            <p id="appendix-C.7-1.2.1">Distinct computation of the PoP input when C and the AS use (D)TLS 1.2 or 1.3.<a href="#appendix-C.7-1.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.8-1.2">
+            <p id="appendix-C.8-1.2.1">Distinct computation of the PoP input when C and the AS use (D)TLS 1.2 or 1.3.<a href="#appendix-C.8-1.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.7-1.3">
-            <p id="appendix-C.7-1.3.1">Revised computation of the PoP input when C and the AS use OSCORE.<a href="#appendix-C.7-1.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.8-1.3">
+            <p id="appendix-C.8-1.3.1">Revised computation of the PoP input when C and the AS use OSCORE.<a href="#appendix-C.8-1.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.7-1.4">
-            <p id="appendix-C.7-1.4.1">Revised computation of the PoP evidence when the OSCORE group is a pairwise-only group.<a href="#appendix-C.7-1.4.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.8-1.4">
+            <p id="appendix-C.8-1.4.1">Revised computation of the PoP evidence when the OSCORE group is a pairwise-only group.<a href="#appendix-C.8-1.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.7-1.5">
-            <p id="appendix-C.7-1.5.1">Clarified requirements on the AS for verifying the PoP evidence.<a href="#appendix-C.7-1.5.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.8-1.5">
+            <p id="appendix-C.8-1.5.1">Clarified requirements on the AS for verifying the PoP evidence.<a href="#appendix-C.8-1.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.7-1.6">
-            <p id="appendix-C.7-1.6.1">Renamed the TLS Exporter Label for computing the PoP input.<a href="#appendix-C.7-1.6.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.8-1.6">
+            <p id="appendix-C.8-1.6.1">Renamed the TLS Exporter Label for computing the PoP input.<a href="#appendix-C.8-1.6.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="appendix-C.7-1.7">
-            <p id="appendix-C.7-1.7.1">Editorial fixes and improvements.<a href="#appendix-C.7-1.7.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="appendix-C.8-1.7">
+            <p id="appendix-C.8-1.7.1">Editorial fixes and improvements.<a href="#appendix-C.8-1.7.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
