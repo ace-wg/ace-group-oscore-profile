@@ -1498,7 +1498,7 @@ kccs = 11
 # Acknowledgments # {#acknowldegment}
 {:numbered="false"}
 
-{{{Ludwig Seitz}}} contributed as a co-author of initial versions of this document.
+{{{Ludwig Seitz}}} contributed as a co-author of initial draft versions of this document.
 
 The authors sincerely thank {{{Christian Amsüss}}}, {{{Tim Hollebeek}}}, {{{Benjamin Kaduk}}}, {{{John Preuß Mattsson}}}, {{{Dave Robin}}}, {{{Jim Schaad}}}, and {{{Göran Selander}}} for their comments and feedback.
 
